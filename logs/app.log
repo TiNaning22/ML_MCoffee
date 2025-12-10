@@ -1013,3 +1013,56 @@ Exception: Query execution error: Execution failed on sql '
 2025-12-10 23:11:11 - app - INFO - shutdown_event:71 - ============================================================
 2025-12-10 23:11:11 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
 2025-12-10 23:11:11 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:11:16 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:11:16 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:11:16 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:11:16 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:11:16 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:11:16 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:11:16 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:125 -   start_date: 2025-10-01
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:126 -   end_date: 2025-12-01
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:11:21 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:11:21 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:11:21 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:11:21 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 6
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.02s - Rows: 6
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:61 - Data types: {'id': dtype('O'), 'name': dtype('O'), 'category': dtype('O'), 'total_sold': dtype('int32'), 'revenue': dtype('float64'), 'order_count': dtype('int32')}
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - WARNING - analyze:96 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:99 - Data processing completed in 0.01s
+2025-12-10 23:11:21 - models.favorite_menu - INFO - analyze:102 - Total analysis time: 0.04s
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=True
+2025-12-10 23:11:21 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:11:27 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:11:27 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:11:27 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:11:27 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:11:27 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:11:27 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 0
+2025-12-10 23:11:27 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.01s - Rows: 0
+2025-12-10 23:11:27 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:11:27 - app - INFO - get_favorite_menu:147 - ============================================================
