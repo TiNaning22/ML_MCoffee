@@ -1066,3 +1066,1763 @@ Exception: Query execution error: Execution failed on sql '
 2025-12-10 23:11:27 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
 2025-12-10 23:11:27 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
 2025-12-10 23:11:27 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:14:13 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:14:13 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:14:13 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:14:13 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:14:13 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:14:13 - db.connection - INFO - fetch_df:61 - Query executed in 0.10s, rows: 0
+2025-12-10 23:14:13 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.10s - Rows: 0
+2025-12-10 23:14:13 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:14:13 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:14:13 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:14:13 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:14:13 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:14:20 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:14:20 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:14:20 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:14:20 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:14:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:14:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:14:20 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:17:00 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:17:00 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:17:00 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:17:00 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:17:00 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:17:00 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:17:00 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:17:00 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:17:00 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:17:00 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:17:01 - db.connection - INFO - fetch_df:61 - Query executed in 0.17s, rows: 0
+2025-12-10 23:17:01 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.17s - Rows: 0
+2025-12-10 23:17:01 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:17:01 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:17:01 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:17:01 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:17:01 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:17:01 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:17:08 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:17:08 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:17:08 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:17:08 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:17:08 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:17:08 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:17:08 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:17:08 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:17:08 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:17:08 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:17:13 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:17:13 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:17:13 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:17:13 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:17:13 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:17:13 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:17:13 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:17:40 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:17:40 - models.favorite_menu - ERROR - analyze:125 - Error: cannot access local variable 'df' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 43, in analyze
+    logger.info(f"Raw query result: {df.to_dict()}")
+                                     ^^
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:17:40 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:18:25 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:18:25 - models.favorite_menu - ERROR - analyze:125 - Error: cannot access local variable 'df' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 43, in analyze
+    logger.info(f"DataFrame columns: {df.columns.tolist()}")
+                                     ^^
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:18:25 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:18:25 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:18:25 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:18:25 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:18:31 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:18:31 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:18:31 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:18:31 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:18:31 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:18:31 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:18:31 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:18:32 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:18:32 - models.favorite_menu - ERROR - analyze:124 - Error: cannot access local variable 'df' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 41, in analyze
+    logger.info(f"Raw query result: {df.to_dict()}")
+                                     ^^
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:18:32 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:18:43 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:18:43 - models.favorite_menu - ERROR - analyze:124 - Error: cannot access local variable 'df' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 41, in analyze
+    logger.info(f"Raw query result: {df.to_dict()}")
+                                     ^^
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:18:43 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:19:01 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:19:01 - models.favorite_menu - ERROR - analyze:124 - Error: cannot access local variable 'df' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 41, in analyze
+    """
+        
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:19:01 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:19:01 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:19:01 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:19:01 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:19:06 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:19:06 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:19:06 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:19:06 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:19:06 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:19:06 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:19:06 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:19:24 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:19:24 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:19:24 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:19:24 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:19:24 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:19:24 - db.connection - INFO - fetch_df:61 - Query executed in 0.06s, rows: 0
+2025-12-10 23:19:24 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.06s - Rows: 0
+2025-12-10 23:19:24 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:19:24 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:20:44 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:20:44 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:20:44 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:20:44 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:20:44 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:20:44 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 0
+2025-12-10 23:20:44 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.01s - Rows: 0
+2025-12-10 23:20:44 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:20:44 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:20:44 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:20:44 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:20:44 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:20:50 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:20:50 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:20:50 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:20:50 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:20:50 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:20:50 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:20:50 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:20:50 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:20:50 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:20:50 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:20:55 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:20:55 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:20:55 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:20:55 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:20:55 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:20:55 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:20:55 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:24:31 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:24:31 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:24:31 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:24:31 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:24:31 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:24:31 - db.connection - INFO - fetch_df:61 - Query executed in 0.07s, rows: 0
+2025-12-10 23:24:31 - models.favorite_menu - INFO - analyze:45 - Query completed in 0.07s - Rows: 0
+2025-12-10 23:24:31 - models.favorite_menu - WARNING - analyze:48 - No data found for this period
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:24:31 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:24:31 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:24:31 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:24:31 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:24:37 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:24:37 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:24:37 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:24:37 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:24:37 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:24:37 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:24:37 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:24:37 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:24:37 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:24:37 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:24:42 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:24:42 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:24:42 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:24:42 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:24:42 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:24:42 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:24:42 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:125 -   start_date: 2024-01-01
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:126 -   end_date: 2024-12-31
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:25:07 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:25:07 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:25:07 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:25:07 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:25:07 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:25:07 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 0
+2025-12-10 23:25:07 - models.favorite_menu - INFO - analyze:46 - Query completed in 0.02s - Rows: 0
+2025-12-10 23:25:07 - models.favorite_menu - WARNING - analyze:50 - No data found for this period
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:25:07 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:125 -   start_date: 2025-10-01
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:126 -   end_date: 2025-12-01
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:25:20 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:25:20 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:25:20 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:25:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:25:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:25:20 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 0
+2025-12-10 23:25:20 - models.favorite_menu - INFO - analyze:46 - Query completed in 0.01s - Rows: 0
+2025-12-10 23:25:20 - models.favorite_menu - WARNING - analyze:50 - No data found for this period
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:25:20 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:26:47 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:26:47 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:26:47 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:29:19 - app - INFO - startup_event:48 - ============================================================
+2025-12-10 23:29:19 - app - INFO - startup_event:49 - M-Coffee ML Microservice Starting...
+2025-12-10 23:29:19 - app - INFO - startup_event:50 - Host: 0.0.0.0:5000
+2025-12-10 23:29:19 - app - INFO - startup_event:51 - ============================================================
+2025-12-10 23:29:19 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:29:19 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:29:19 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:123 - ============================================================
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:124 - [GET] /api/v1/favorite-menu
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:125 -   start_date: 2025-10-01
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:126 -   end_date: 2025-12-01
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:140 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:29:25 - models.favorite_menu - INFO - analyze:17 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:29:25 - models.favorite_menu - INFO - analyze:43 - Executing query...
+2025-12-10 23:29:25 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:29:25 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:29:25 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:29:25 - db.connection - INFO - fetch_df:61 - Query executed in 0.06s, rows: 0
+2025-12-10 23:29:25 - models.favorite_menu - INFO - analyze:46 - Query completed in 0.06s - Rows: 0
+2025-12-10 23:29:25 - models.favorite_menu - WARNING - analyze:50 - No data found for this period
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:146 - [SUCCESS] Response: success=False
+2025-12-10 23:29:25 - app - INFO - get_favorite_menu:147 - ============================================================
+2025-12-10 23:31:53 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-10 23:31:53 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:31:53 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-10 23:32:00 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:32:00 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:32:00 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:32:00 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:32:00 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:00 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:00 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:32:00 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:32:00 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:32:00 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:32:05 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:32:05 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:32:05 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:32:05 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:32:05 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:05 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:05 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:164 -   start_date: 2024-01-01
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:165 -   end_date: 2024-12-31
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:32:06 - models.favorite_menu - INFO - analyze:69 - Starting favorite menu analysis: 2024-01-01 to 2024-12-31
+2025-12-10 23:32:06 - models.favorite_menu - INFO - analyze:113 - Executing query...
+2025-12-10 23:32:06 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:32:06 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:06 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:06 - db.connection - INFO - fetch_df:61 - Query executed in 0.06s, rows: 0
+2025-12-10 23:32:06 - models.favorite_menu - INFO - analyze:115 - Query completed in 0.06s - Rows: 0
+2025-12-10 23:32:06 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:32:06 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:06 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:06 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:32:06 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:32:06 - models.favorite_menu - WARNING - analyze:122 - ============================================================
+2025-12-10 23:32:06 - models.favorite_menu - WARNING - analyze:123 - NO DATA FOUND IN REQUESTED RANGE
+2025-12-10 23:32:06 - models.favorite_menu - WARNING - analyze:124 -   Requested: 2024-01-01 to 2024-12-31
+2025-12-10 23:32:06 - models.favorite_menu - WARNING - analyze:127 - ============================================================
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:32:06 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:32:21 - models.favorite_menu - INFO - analyze:69 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:32:21 - models.favorite_menu - INFO - analyze:113 - Executing query...
+2025-12-10 23:32:21 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:32:21 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:21 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:21 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 6
+2025-12-10 23:32:21 - models.favorite_menu - INFO - analyze:115 - Query completed in 0.02s - Rows: 6
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:32:21 - models.favorite_menu - INFO - analyze:170 - Data processing completed in 0.02s
+2025-12-10 23:32:21 - models.favorite_menu - INFO - analyze:173 - Total analysis time: 0.04s
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-10 23:32:21 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:32:43 - app - INFO - get_date_info:120 - [GET] /api/v1/date-info
+2025-12-10 23:32:43 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:32:43 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:43 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:43 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 1
+2025-12-10 23:32:43 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:32:53 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:32:53 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:32:53 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:32:53 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:32:53 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:32:53 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:32:53 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:33:07 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-10 23:33:07 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-10 23:33:07 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-10 23:33:07 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-10 23:33:07 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:33:07 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:33:07 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:33:07 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:33:07 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:33:07 - app - ERROR - get_purchase_pattern:250 - [ERROR] Validation error: Tidak ada data transaksi di database
+2025-12-10 23:33:07 - app - ERROR - http_exception_handler:311 - HTTP Exception: 400 - Tidak ada data transaksi di database
+2025-12-10 23:33:07 - app - ERROR - general_exception_handler:321 - Unhandled Exception: 'dict' object is not callable
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 78, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 98, in receive
+    return self.receive_nowait()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 91, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\errors.py", line 162, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\cors.py", line 83, in __call__
+    await self.app(scope, receive, send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 108, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\app.py", line 26, in timeout_middleware
+    return await asyncio.wait_for(call_next(request), timeout=60.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 84, in call_next
+    raise app_exc
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 70, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 91, in __call__
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:33:44 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:33:44 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:33:44 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:33:44 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:33:44 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:33:44 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:33:44 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:35:16 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:35:16 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:35:16 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:35:16 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:35:16 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:35:16 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:35:16 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:35:16 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:35:16 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:35:16 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:35:23 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:35:23 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:35:23 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:35:23 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:35:23 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:35:23 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:35:23 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:36:03 - app - INFO - get_date_info:120 - [GET] /api/v1/date-info
+2025-12-10 23:36:03 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:36:03 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:36:03 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:36:03 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 1
+2025-12-10 23:36:03 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total_orders": int(row['total_orders']) if pd.notna(row['total_orders']) else 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:37:35 - app - INFO - get_date_info:120 - [GET] /api/v1/date-info
+2025-12-10 23:37:35 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:37:35 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:37:35 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:37:35 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:37:35 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total": int(row['total']) if pd.notna(row['total']) else 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:37:35 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:37:35 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:37:35 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:37:40 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:37:40 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:37:40 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:37:40 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:37:40 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:37:40 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:37:40 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:37:40 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:37:40 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:37:40 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:37:40 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:37:40 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-10 23:37:40 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total": int(row['total']) if pd.notna(row['total']) else 0
+             ^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total'
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:37:40 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:39:12 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:39:12 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:39:12 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:39:12 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:39:12 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:39:12 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total_orders": int(row['total_orders']) if pd.notna(row['total_orders']) else 0
+             ^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total'
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:39:12 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:39:12 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:39:12 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:39:12 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:39:18 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:39:18 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:39:18 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:39:18 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:39:18 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:39:18 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:39:18 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:40:00 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:40:00 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:40:00 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:40:00 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:40:00 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:40:00 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total_orders": int(row['total_orders']) if pd.notna(row['total_orders']) else 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:40:00 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:42:33 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:42:33 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:42:33 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:42:33 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:42:33 - db.connection - INFO - fetch_df:61 - Query executed in 0.09s, rows: 1
+2025-12-10 23:42:33 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "min_date": str(row['min_date']),
+                    ^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:42:33 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:42:34 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:42:34 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:42:34 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:42:54 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:42:54 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:42:54 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:42:54 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:42:54 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:42:54 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:42:54 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:42:54 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:42:54 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:42:54 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:42:59 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:42:59 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:42:59 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:42:59 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:42:59 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:42:59 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:42:59 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:43:40 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:43:40 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:43:40 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:44:21 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:44:21 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:44:21 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:44:21 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:44:21 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:44:21 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:44:21 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:44:21 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:44:21 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:44:21 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:44:21 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:44:21 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-10 23:44:21 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+    "total_orders": int(row['total_orders']) if pd.notna(row['total_orders']) else 0
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:44:21 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:45:04 - models.favorite_menu - INFO - analyze:74 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:45:04 - models.favorite_menu - INFO - analyze:118 - Executing query...
+2025-12-10 23:45:04 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:45:04 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:45:04 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:45:04 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 6
+2025-12-10 23:45:04 - models.favorite_menu - INFO - analyze:120 - Query completed in 0.03s - Rows: 6
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - WARNING - analyze:172 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:45:04 - models.favorite_menu - INFO - analyze:175 - Data processing completed in 0.02s
+2025-12-10 23:45:04 - models.favorite_menu - INFO - analyze:178 - Total analysis time: 0.05s
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-10 23:45:04 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:45:27 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:45:27 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:45:27 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:45:27 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:45:27 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:45:27 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-10 23:45:27 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:45:27 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:45:27 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:45:27 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:45:27 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 38, in get_available_date_range
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:45:28 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:45:28 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:45:28 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:45:28 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:45:28 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:45:34 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:45:34 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:45:34 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:45:34 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:45:34 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:45:34 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:45:34 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:45:34 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:45:34 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:45:34 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:45:39 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:45:39 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:45:39 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:45:39 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:45:39 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:45:39 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:45:39 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:46:20 - models.favorite_menu - INFO - analyze:129 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:46:20 - models.favorite_menu - INFO - analyze:173 - Executing query...
+2025-12-10 23:46:20 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:46:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:46:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:46:20 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 6
+2025-12-10 23:46:20 - models.favorite_menu - INFO - analyze:175 - Query completed in 0.03s - Rows: 6
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - WARNING - analyze:227 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:46:20 - models.favorite_menu - INFO - analyze:230 - Data processing completed in 0.01s
+2025-12-10 23:46:20 - models.favorite_menu - INFO - analyze:233 - Total analysis time: 0.04s
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-10 23:46:20 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:48:06 - models.favorite_menu - INFO - analyze:114 - Auto-detecting date range from database...
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:31 - Executing query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                    MAX(DATE(o.created_at)) as max_date,
+                    COUNT(DISTINCT o.id) as total_orders
+                FROM orders o
+                INNER JOIN order_items oi ON o.id = oi.order_id
+                WHERE o.status = 'completed'
+            
+2025-12-10 23:48:06 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:48:06 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:48:06 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:48:06 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:35 - DataFrame shape: (1, 3)
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:36 - DataFrame columns: ['min_date', 'max_date', 'total_orders']
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:37 - DataFrame is empty: False
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:42 - First row data: {'min_date': 'min_date', 'max_date': 'max_date', 'total_orders': 'total_orders'}
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:43 - First row type: <class 'pandas.core.series.Series'>
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:47 - min_date value: min_date, type: <class 'str'>
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:52 - max_date value: max_date, type: <class 'str'>
+2025-12-10 23:48:06 - models.favorite_menu - DEBUG - get_available_date_range:57 - total_orders value: total_orders, type: <class 'str'>
+2025-12-10 23:48:06 - models.favorite_menu - ERROR - get_available_date_range:63 - Failed to convert total_orders: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:48:06 - models.favorite_menu - ERROR - get_available_date_range:64 - total_orders raw value: 'total_orders'
+2025-12-10 23:48:06 - models.favorite_menu - WARNING - get_available_date_range:79 - Could not convert total_orders to int, using 0
+2025-12-10 23:48:06 - models.favorite_menu - INFO - get_available_date_range:82 - Returning: min_date=min_date, max_date=max_date, total_orders=0
+2025-12-10 23:48:06 - models.favorite_menu - INFO - analyze:127 - Auto-detected range: min_date to max_date
+2025-12-10 23:48:06 - models.favorite_menu - INFO - analyze:129 - Starting favorite menu analysis: min_date to max_date
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:48:06 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:48:06 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:48:06 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:48:06 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:48:12 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:48:12 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:48:12 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:48:12 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:48:12 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:48:12 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:48:12 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:164 -   start_date: 2025-01-01
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-31
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:49:13 - models.favorite_menu - INFO - analyze:125 - Starting favorite menu analysis: 2025-01-01 to 2025-12-31
+2025-12-10 23:49:13 - models.favorite_menu - INFO - analyze:169 - Executing query...
+2025-12-10 23:49:13 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:49:13 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:49:13 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:49:13 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 7
+2025-12-10 23:49:13 - models.favorite_menu - INFO - analyze:171 - Query completed in 0.04s - Rows: 7
+2025-12-10 23:49:13 - models.favorite_menu - DEBUG - analyze:174 - DataFrame shape: (7, 6)
+2025-12-10 23:49:13 - models.favorite_menu - DEBUG - analyze:176 - DataFrame columns: ['id', 'name', 'category', 'total_sold', 'revenue', 'order_count']
+2025-12-10 23:49:13 - models.favorite_menu - DEBUG - analyze:177 - First row values: {'id': 'id', 'name': 'name', 'category': 'category', 'total_sold': 'total_sold', 'revenue': 'revenue', 'order_count': 'order_count'}
+2025-12-10 23:49:13 - models.favorite_menu - DEBUG - analyze:178 - Data types: id             object
+name           object
+category       object
+total_sold     object
+revenue        object
+order_count    object
+dtype: object
+2025-12-10 23:49:13 - models.favorite_menu - WARNING - analyze:186 - Detected column names as data! This means the query might have returned empty results.
+2025-12-10 23:49:13 - models.favorite_menu - WARNING - analyze:187 - First row looks like column names: {'id': 'id', 'name': 'name', 'category': 'category', 'total_sold': 'total_sold', 'revenue': 'revenue', 'order_count': 'order_count'}
+2025-12-10 23:49:13 - db.connection - INFO - fetch_df:55 - Query: 
+                        SELECT COUNT(*) as total_orders 
+                        FROM orders o 
+   ...
+2025-12-10 23:49:13 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:49:13 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:49:13 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:49:13 - models.favorite_menu - WARNING - analyze:198 - Debug: There are total_orders completed orders in date range
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:49:13 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:164 -   start_date: 2025-01-01
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-31
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:50:20 - models.favorite_menu - INFO - analyze:125 - Starting favorite menu analysis: 2025-01-01 to 2025-12-31
+2025-12-10 23:50:20 - models.favorite_menu - INFO - analyze:169 - Executing query...
+2025-12-10 23:50:20 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:50:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:50:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:50:20 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 7
+2025-12-10 23:50:20 - models.favorite_menu - INFO - analyze:171 - Query completed in 0.03s - Rows: 7
+2025-12-10 23:50:20 - models.favorite_menu - DEBUG - analyze:174 - DataFrame shape: (7, 6)
+2025-12-10 23:50:20 - models.favorite_menu - DEBUG - analyze:176 - DataFrame columns: ['id', 'name', 'category', 'total_sold', 'revenue', 'order_count']
+2025-12-10 23:50:20 - models.favorite_menu - DEBUG - analyze:177 - First row values: {'id': 'id', 'name': 'name', 'category': 'category', 'total_sold': 'total_sold', 'revenue': 'revenue', 'order_count': 'order_count'}
+2025-12-10 23:50:20 - models.favorite_menu - DEBUG - analyze:178 - Data types: id             object
+name           object
+category       object
+total_sold     object
+revenue        object
+order_count    object
+dtype: object
+2025-12-10 23:50:20 - models.favorite_menu - WARNING - analyze:186 - Detected column names as data! This means the query might have returned empty results.
+2025-12-10 23:50:20 - models.favorite_menu - WARNING - analyze:187 - First row looks like column names: {'id': 'id', 'name': 'name', 'category': 'category', 'total_sold': 'total_sold', 'revenue': 'revenue', 'order_count': 'order_count'}
+2025-12-10 23:50:20 - db.connection - INFO - fetch_df:55 - Query: 
+                        SELECT COUNT(*) as total_orders 
+                        FROM orders o 
+   ...
+2025-12-10 23:50:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:50:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:50:20 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:50:20 - models.favorite_menu - WARNING - analyze:198 - Debug: There are total_orders completed orders in date range
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:50:20 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:50:20 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:50:20 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:50:20 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:50:27 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:50:27 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:50:27 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:50:27 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:50:27 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:50:27 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:50:27 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:51:06 - models.favorite_menu - INFO - analyze:114 - Auto-detecting date range from database...
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:31 - Executing query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                    MAX(DATE(o.created_at)) as max_date,
+                    COUNT(DISTINCT o.id) as total_orders
+                FROM orders o
+                INNER JOIN order_items oi ON o.id = oi.order_id
+                WHERE o.status = 'completed'
+            
+2025-12-10 23:51:06 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:51:06 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:51:06 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:51:06 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:35 - DataFrame shape: (1, 3)
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:36 - DataFrame columns: ['min_date', 'max_date', 'total_orders']
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:37 - DataFrame is empty: False
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:42 - First row data: {'min_date': 'min_date', 'max_date': 'max_date', 'total_orders': 'total_orders'}
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:43 - First row type: <class 'pandas.core.series.Series'>
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:47 - min_date value: min_date, type: <class 'str'>
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:52 - max_date value: max_date, type: <class 'str'>
+2025-12-10 23:51:06 - models.favorite_menu - DEBUG - get_available_date_range:57 - total_orders value: total_orders, type: <class 'str'>
+2025-12-10 23:51:06 - models.favorite_menu - ERROR - get_available_date_range:63 - Failed to convert total_orders: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:51:06 - models.favorite_menu - ERROR - get_available_date_range:64 - total_orders raw value: 'total_orders'
+2025-12-10 23:51:06 - models.favorite_menu - WARNING - get_available_date_range:79 - Could not convert total_orders to int, using 0
+2025-12-10 23:51:06 - models.favorite_menu - INFO - get_available_date_range:82 - Returning: min_date=min_date, max_date=max_date, total_orders=0
+2025-12-10 23:51:06 - models.favorite_menu - INFO - analyze:127 - Auto-detected range: min_date to max_date
+2025-12-10 23:51:06 - models.favorite_menu - INFO - analyze:129 - Starting favorite menu analysis: min_date to max_date
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:51:06 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:51:16 - models.favorite_menu - INFO - analyze:114 - Auto-detecting date range from database...
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:31 - Executing query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                    MAX(DATE(o.created_at)) as max_date,
+                    COUNT(DISTINCT o.id) as total_orders
+                FROM orders o
+                INNER JOIN order_items oi ON o.id = oi.order_id
+                WHERE o.status = 'completed'
+            
+2025-12-10 23:51:16 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:51:16 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:51:16 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:51:16 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:35 - DataFrame shape: (1, 3)
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:36 - DataFrame columns: ['min_date', 'max_date', 'total_orders']
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:37 - DataFrame is empty: False
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:42 - First row data: {'min_date': 'min_date', 'max_date': 'max_date', 'total_orders': 'total_orders'}
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:43 - First row type: <class 'pandas.core.series.Series'>
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:47 - min_date value: min_date, type: <class 'str'>
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:52 - max_date value: max_date, type: <class 'str'>
+2025-12-10 23:51:16 - models.favorite_menu - DEBUG - get_available_date_range:57 - total_orders value: total_orders, type: <class 'str'>
+2025-12-10 23:51:16 - models.favorite_menu - ERROR - get_available_date_range:63 - Failed to convert total_orders: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:51:16 - models.favorite_menu - ERROR - get_available_date_range:64 - total_orders raw value: 'total_orders'
+2025-12-10 23:51:16 - models.favorite_menu - WARNING - get_available_date_range:79 - Could not convert total_orders to int, using 0
+2025-12-10 23:51:16 - models.favorite_menu - INFO - get_available_date_range:82 - Returning: min_date=min_date, max_date=max_date, total_orders=0
+2025-12-10 23:51:16 - models.favorite_menu - INFO - analyze:127 - Auto-detected range: min_date to max_date
+2025-12-10 23:51:16 - models.favorite_menu - INFO - analyze:129 - Starting favorite menu analysis: min_date to max_date
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:51:16 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:51:16 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:51:16 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:51:16 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:51:22 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:51:22 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:51:22 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:51:22 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:51:22 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:51:22 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:51:22 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:51:22 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:51:22 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:51:22 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:51:28 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:51:28 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:51:28 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:51:28 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:51:28 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:51:28 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:51:28 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:51:28 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:51:28 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:51:28 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:51:28 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:51:28 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-10 23:51:28 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:51:28 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:55:32 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:55:32 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:55:32 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:55:32 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:55:32 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:55:32 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:55:32 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:55:32 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:55:33 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:55:33 - db.connection - INFO - fetch_df:61 - Query executed in 1.11s, rows: 1
+2025-12-10 23:55:33 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:55:33 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:55:33 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:55:33 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:55:33 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:55:33 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:55:41 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:55:41 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:55:41 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:55:41 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:55:41 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:55:41 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:55:41 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:57:52 - models.favorite_menu - INFO - analyze:69 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:57:52 - models.favorite_menu - INFO - analyze:113 - Executing query...
+2025-12-10 23:57:52 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:57:52 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:57:52 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:57:52 - db.connection - INFO - fetch_df:61 - Query executed in 0.05s, rows: 6
+2025-12-10 23:57:52 - models.favorite_menu - INFO - analyze:115 - Query completed in 0.05s - Rows: 6
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:57:52 - models.favorite_menu - INFO - analyze:170 - Data processing completed in 0.02s
+2025-12-10 23:57:52 - models.favorite_menu - INFO - analyze:173 - Total analysis time: 0.07s
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-10 23:57:52 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:57:52 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:57:52 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:57:52 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:57:58 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:57:58 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:57:58 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:57:58 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:57:58 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:57:58 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:57:58 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:57:58 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-10 23:57:58 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-10 23:57:58 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-10 23:58:03 - app - INFO - startup_event:46 - ============================================================
+2025-12-10 23:58:03 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-10 23:58:03 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-10 23:58:03 - app - INFO - startup_event:49 - ============================================================
+2025-12-10 23:58:03 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:58:03 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:58:03 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:58:07 - models.favorite_menu - INFO - analyze:69 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-10 23:58:07 - models.favorite_menu - INFO - analyze:113 - Executing query...
+2025-12-10 23:58:07 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-10 23:58:07 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:58:07 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:58:07 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 6
+2025-12-10 23:58:07 - models.favorite_menu - INFO - analyze:115 - Query completed in 0.02s - Rows: 6
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-10 23:58:07 - models.favorite_menu - INFO - analyze:170 - Data processing completed in 0.01s
+2025-12-10 23:58:07 - models.favorite_menu - INFO - analyze:173 - Total analysis time: 0.03s
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-10 23:58:07 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-10 23:59:09 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-10 23:59:09 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-10 23:59:09 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-10 23:59:09 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-10 23:59:09 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-10 23:59:09 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-10 23:59:09 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 00:04:03 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 00:04:03 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:04:03 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:04:03 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:04:03 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-11 00:04:03 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-11 00:04:03 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-11 00:04:03 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-11 00:04:03 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 00:04:03 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-11 00:04:10 - app - INFO - startup_event:46 - ============================================================
+2025-12-11 00:04:10 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-11 00:04:10 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-11 00:04:10 - app - INFO - startup_event:49 - ============================================================
+2025-12-11 00:04:10 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:04:10 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:04:10 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-11 00:04:10 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-11 00:04:10 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 00:04:10 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-11 00:04:15 - app - INFO - startup_event:46 - ============================================================
+2025-12-11 00:04:15 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-11 00:04:15 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-11 00:04:15 - app - INFO - startup_event:49 - ============================================================
+2025-12-11 00:04:15 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:04:15 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:04:15 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 00:04:26 - models.favorite_menu - INFO - analyze:59 - Auto-detecting date range from database...
+2025-12-11 00:04:26 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:04:26 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:04:26 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:04:26 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-11 00:04:26 - models.favorite_menu - ERROR - get_available_date_range:42 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-11 00:04:26 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-11 00:05:54 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-11 00:05:54 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 00:05:54 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-11 00:05:59 - app - INFO - startup_event:46 - ============================================================
+2025-12-11 00:05:59 - app - INFO - startup_event:47 - M-Coffee ML Microservice Starting...
+2025-12-11 00:05:59 - app - INFO - startup_event:48 - Host: 0.0.0.0:5000
+2025-12-11 00:05:59 - app - INFO - startup_event:49 - ============================================================
+2025-12-11 00:05:59 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:05:59 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:05:59 - app - INFO - startup_event:59 - [OK] Database connection successful
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:164 -   start_date: AUTO
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:165 -   end_date: AUTO
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 00:06:57 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 00:06:57 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:06:57 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:06:57 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:06:57 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-11 00:06:57 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=False
+2025-12-11 00:06:57 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:162 - ============================================================
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:163 - [GET] /api/v1/favorite-menu
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:164 -   start_date: 2025-10-01
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:165 -   end_date: 2025-12-01
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:174 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 00:09:15 - models.favorite_menu - INFO - analyze:69 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-11 00:09:15 - models.favorite_menu - INFO - analyze:113 - Executing query...
+2025-12-11 00:09:15 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-11 00:09:15 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:09:15 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:09:15 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 6
+2025-12-11 00:09:15 - models.favorite_menu - INFO - analyze:115 - Query completed in 0.02s - Rows: 6
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 0: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 1: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 2: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 3: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 4: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - WARNING - analyze:167 - Skipping invalid row at index 5: invalid literal for int() with base 10: 'id'
+2025-12-11 00:09:15 - models.favorite_menu - INFO - analyze:170 - Data processing completed in 0.07s
+2025-12-11 00:09:15 - models.favorite_menu - INFO - analyze:173 - Total analysis time: 0.11s
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:180 - [SUCCESS] Response: success=True
+2025-12-11 00:09:15 - app - INFO - get_favorite_menu:181 - ============================================================
+2025-12-11 00:15:38 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:15:38 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:15:38 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 00:15:38 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 00:15:38 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:15:38 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:15:38 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:15:38 - db.connection - INFO - fetch_df:61 - Query executed in 0.05s, rows: 1
+2025-12-11 00:15:38 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:15:38 - app - ERROR - get_purchase_pattern:250 - [ERROR] Validation error: Tidak ada data transaksi di database
+2025-12-11 00:15:38 - app - ERROR - http_exception_handler:311 - HTTP Exception: 400 - Tidak ada data transaksi di database
+2025-12-11 00:15:38 - app - ERROR - general_exception_handler:321 - Unhandled Exception: 'dict' object is not callable
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 78, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 98, in receive
+    return self.receive_nowait()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 91, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\errors.py", line 162, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\cors.py", line 83, in __call__
+    await self.app(scope, receive, send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 108, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\app.py", line 26, in timeout_middleware
+    return await asyncio.wait_for(call_next(request), timeout=60.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 84, in call_next
+    raise app_exc
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 70, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 91, in __call__
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+2025-12-11 00:16:38 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:16:38 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:16:38 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 00:16:38 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 00:16:38 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:16:38 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:16:38 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:16:38 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-11 00:16:38 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:16:38 - app - ERROR - get_purchase_pattern:250 - [ERROR] Validation error: Tidak ada data transaksi di database
+2025-12-11 00:16:38 - app - ERROR - http_exception_handler:311 - HTTP Exception: 400 - Tidak ada data transaksi di database
+2025-12-11 00:16:38 - app - ERROR - general_exception_handler:321 - Unhandled Exception: 'dict' object is not callable
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 78, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 98, in receive
+    return self.receive_nowait()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 91, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\errors.py", line 162, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\cors.py", line 83, in __call__
+    await self.app(scope, receive, send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 108, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\app.py", line 26, in timeout_middleware
+    return await asyncio.wait_for(call_next(request), timeout=60.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 84, in call_next
+    raise app_exc
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 70, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 91, in __call__
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:269 - ============================================================
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:270 - [GET] /api/v1/sales-forecast
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:271 -   product_id: None
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:272 -   forecast_days: 30
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:280 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-11 00:17:31 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-11 00:17:31 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:17:31 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:17:31 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 15
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:286 - [SUCCESS] Response: success=False
+2025-12-11 00:17:31 - app - INFO - get_sales_forecast:287 - ============================================================
+2025-12-11 00:20:44 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:20:44 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:20:44 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-11 00:20:44 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-11 00:20:44 - app - INFO - get_purchase_pattern:232 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-11 00:20:44 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-11 00:20:44 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:20:44 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:20:44 - db.connection - INFO - fetch_df:61 - Query executed in 0.07s, rows: 19
+2025-12-11 00:20:45 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-11 00:20:45 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:20:45 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:20:45 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 7
+2025-12-11 00:20:45 - app - INFO - get_purchase_pattern:238 - [SUCCESS] Response: success=True
+2025-12-11 00:20:45 - app - INFO - get_purchase_pattern:239 - ============================================================
+2025-12-11 00:21:05 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:21:05 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:21:05 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 00:21:05 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 00:21:05 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:21:05 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:21:05 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:21:05 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-11 00:21:05 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:21:05 - app - ERROR - get_purchase_pattern:250 - [ERROR] Validation error: Tidak ada data transaksi di database
+2025-12-11 00:21:05 - app - ERROR - http_exception_handler:311 - HTTP Exception: 400 - Tidak ada data transaksi di database
+2025-12-11 00:21:05 - app - ERROR - general_exception_handler:321 - Unhandled Exception: 'dict' object is not callable
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 78, in call_next
+    message = await recv_stream.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 98, in receive
+    return self.receive_nowait()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\anyio\streams\memory.py", line 91, in receive_nowait
+    raise EndOfStream
+anyio.EndOfStream
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\errors.py", line 162, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\cors.py", line 83, in __call__
+    await self.app(scope, receive, send)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 108, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\app.py", line 26, in timeout_middleware
+    return await asyncio.wait_for(call_next(request), timeout=60.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 84, in call_next
+    raise app_exc
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\base.py", line 70, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 91, in __call__
+    await response(scope, receive, sender)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'dict' object is not callable
+2025-12-11 00:23:57 - app - INFO - shutdown_event:67 - ============================================================
+2025-12-11 00:23:57 - app - INFO - shutdown_event:68 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 00:23:57 - app - INFO - shutdown_event:69 - ============================================================
+2025-12-11 00:24:07 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 00:24:07 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 00:24:07 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 00:24:07 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 00:24:07 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:24:07 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:24:07 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 00:24:07 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:24:07 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:24:07 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 00:24:07 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 00:24:07 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:24:07 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:24:07 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:24:08 - db.connection - INFO - fetch_df:61 - Query executed in 0.07s, rows: 1
+2025-12-11 00:24:08 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:24:08 - app - ERROR - get_purchase_pattern:222 - Tidak ada data transaksi di database (date_info invalid)
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-11 00:24:19 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-11 00:24:19 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:24:19 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:24:19 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 19
+2025-12-11 00:24:19 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-11 00:24:19 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:24:19 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:24:19 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 7
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-11 00:24:19 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 00:25:20 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 00:25:20 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:25:20 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:25:20 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:25:20 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 1
+2025-12-11 00:25:20 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 00:25:20 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 00:25:52 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 00:25:52 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 00:25:52 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 00:25:52 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 00:25:52 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 00:25:52 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 00:25:52 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 00:25:52 - db.connection - INFO - fetch_df:61 - Query executed in 0.01s, rows: 1
+2025-12-11 00:25:52 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 00:25:52 - app - ERROR - get_purchase_pattern:222 - Tidak ada data transaksi di database (date_info invalid)
+2025-12-11 02:19:43 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:19:43 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:19:43 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:20:02 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:20:02 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:20:02 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:20:02 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:20:02 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:20:02 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:20:02 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:20:14 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:20:14 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:20:14 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:20:14 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:20:14 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:20:14 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 02:20:14 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:20:14 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:20:14 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:20:16 - db.connection - INFO - fetch_df:61 - Query executed in 1.41s, rows: 1
+2025-12-11 02:20:16 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:20:16 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:20:16 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:24:38 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 02:24:38 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:24:38 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:24:38 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:24:38 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 1
+2025-12-11 02:24:38 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:24:38 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:28:22 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-11 02:28:22 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-11 02:28:22 - app - INFO - get_purchase_pattern:210 -   start_date: AUTO
+2025-12-11 02:28:22 - app - INFO - get_purchase_pattern:211 -   end_date: AUTO
+2025-12-11 02:28:22 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:28:22 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:28:22 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:28:22 - db.connection - INFO - fetch_df:61 - Query executed in 0.13s, rows: 1
+2025-12-11 02:28:22 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:28:22 - app - ERROR - get_purchase_pattern:222 - Tidak ada data transaksi di database (date_info invalid)
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-11 02:28:27 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-11 02:28:27 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:28:27 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:28:27 - db.connection - INFO - fetch_df:61 - Query executed in 0.10s, rows: 1039
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=False
+2025-12-11 02:28:27 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:28:33 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 02:28:33 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:28:33 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:28:33 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:28:33 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-11 02:28:33 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:28:33 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:29:17 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 02:29:17 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:29:17 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:29:17 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:29:17 - db.connection - INFO - fetch_df:61 - Query executed in 0.04s, rows: 1
+2025-12-11 02:29:17 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:29:17 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:29:17 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:29:17 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:29:17 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:29:25 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:29:25 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:29:25 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:29:25 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:29:25 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:29:25 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:29:25 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:30:37 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:30:37 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:30:37 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:30:49 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:30:49 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:30:49 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:30:49 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:30:49 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:30:49 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:30:49 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:30:55 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:30:55 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:30:55 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:30:55 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:30:55 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:30:55 - models.favorite_menu - INFO - analyze:54 - Auto-detecting date range from database...
+2025-12-11 02:30:55 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:30:55 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:30:55 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:30:56 - db.connection - INFO - fetch_df:61 - Query executed in 0.28s, rows: 1
+2025-12-11 02:30:56 - models.favorite_menu - ERROR - get_available_date_range:37 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:30:56 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:30:56 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:32:17 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:32:17 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:32:17 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:32:23 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:32:23 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:32:23 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:32:23 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:32:23 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:32:23 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:32:23 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:32:23 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:32:23 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:32:23 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:32:35 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:32:35 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:32:35 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:32:35 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:32:35 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:32:35 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:32:35 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:32:44 - models.favorite_menu - INFO - analyze:57 - Auto-detecting date range from database...
+2025-12-11 02:32:44 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:32:44 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:32:44 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:32:44 - db.connection - INFO - fetch_df:61 - Query executed in 0.06s, rows: 1
+2025-12-11 02:32:44 - models.favorite_menu - ERROR - get_available_date_range:40 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 36, in get_available_date_range
+    "total_orders": int(row['total_orders'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:32:44 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:33:30 - models.favorite_menu - INFO - analyze:57 - Auto-detecting date range from database...
+2025-12-11 02:33:30 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:33:30 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:33:30 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:33:30 - db.connection - INFO - fetch_df:61 - Query executed in 0.03s, rows: 1
+2025-12-11 02:33:30 - models.favorite_menu - ERROR - get_available_date_range:40 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 36, in get_available_date_range
+    row = df.to_dict('records')[0]
+                            ^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:33:30 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:33:30 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:33:30 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:33:30 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:33:36 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:33:36 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:33:36 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:33:36 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:33:36 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:33:36 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:33:36 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:33:36 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:33:36 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:33:36 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-11 02:33:41 - app - INFO - startup_event:50 - ============================================================
+2025-12-11 02:33:41 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-11 02:33:41 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-11 02:33:41 - app - INFO - startup_event:53 - ============================================================
+2025-12-11 02:33:41 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:33:41 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:33:41 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:167 -   start_date: AUTO
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:168 -   end_date: AUTO
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-11 02:33:54 - models.favorite_menu - INFO - analyze:62 - Auto-detecting date range from database...
+2025-12-11 02:33:54 - db.connection - INFO - fetch_df:55 - Query: 
+                SELECT 
+                    MIN(DATE(o.created_at)) as min_date,
+                  ...
+2025-12-11 02:33:54 - db.connection - INFO - get_connection:22 -  Attempting database connection (attempt 1/3)...
+2025-12-11 02:33:54 - db.connection - INFO - get_connection:37 - Database connection established
+2025-12-11 02:33:54 - db.connection - INFO - fetch_df:61 - Query executed in 0.02s, rows: 1
+2025-12-11 02:33:54 - models.favorite_menu - INFO - get_available_date_range:29 - DataFrame columns: ['min_date', 'max_date', 'total_orders']
+2025-12-11 02:33:54 - models.favorite_menu - INFO - get_available_date_range:30 - DataFrame dtypes: {'min_date': dtype('O'), 'max_date': dtype('O'), 'total_orders': dtype('O')}
+2025-12-11 02:33:54 - models.favorite_menu - INFO - get_available_date_range:31 - DataFrame shape: (1, 3)
+2025-12-11 02:33:54 - models.favorite_menu - INFO - get_available_date_range:32 - First row: [{'min_date': 'min_date', 'max_date': 'max_date', 'total_orders': 'total_orders'}]
+2025-12-11 02:33:54 - models.favorite_menu - ERROR - get_available_date_range:45 - Error getting date range: invalid literal for int() with base 10: 'total_orders'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 41, in get_available_date_range
+    "total_orders": int(row['total_orders'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'total_orders'
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-11 02:33:54 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-11 02:36:15 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-11 02:36:15 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-11 02:36:15 - app - INFO - shutdown_event:73 - ============================================================

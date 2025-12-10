@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Query, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from datetime import datetime, timedelta
 import asyncio
 from models.favorite_menu import FavoriteMenuAnalyzer
@@ -9,30 +10,31 @@ from config import Config
 from utils.logger import setup_logger
 import logging
 
-# ===== SETUP LOGGER (PENTING!) =====
 setup_logger()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="M-Coffee ML Microservice",
     description="API untuk analisis ML: Menu Favorit, Pola Pembelian, Prediksi Tren",
-    version="1.0.0"
+    version="2.0.0"
 )
 
-# ===== FIX 1: Tambahkan timeout middleware =====
 @app.middleware("http")
 async def timeout_middleware(request: Request, call_next):
     try:
-        # Set timeout 60 detik untuk semua request
         return await asyncio.wait_for(call_next(request), timeout=60.0)
     except asyncio.TimeoutError:
         logger.error(f"Request timeout: {request.url}")
-        raise HTTPException(
+        # Kembalikan JSONResponse agar tidak terjadi masalah pada middleware/handler
+        return JSONResponse(
             status_code=504,
-            detail="Request timeout - operasi memakan waktu terlalu lama"
+            content={
+                "success": False,
+                "message": "Request timeout - operasi memakan waktu terlalu lama",
+                "timestamp": datetime.now().isoformat()
+            }
         )
 
-# Enable CORS untuk Laravel bisa akses
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -41,7 +43,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ==================== STARTUP EVENT ====================
+# ==================== STARTUP/SHUTDOWN ====================
 
 @app.on_event("startup")
 async def startup_event():
@@ -50,11 +52,9 @@ async def startup_event():
     logger.info(f"Host: {Config.API_HOST}:{Config.API_PORT}")
     logger.info("=" * 60)
     
-    # Test database connection saat startup
     try:
         from db.connection import DatabaseConnection
         
-        # Test dengan query sederhana
         with DatabaseConnection.get_connection() as conn:
             cursor = conn.cursor()
             cursor.execute("SELECT 1")
@@ -72,25 +72,28 @@ async def shutdown_event():
     logger.info("M-Coffee ML Microservice Shutting Down...")
     logger.info("=" * 60)
 
-# ==================== ENDPOINTS ====================
+# ==================== ROOT ENDPOINTS ====================
 
 @app.get("/")
 async def root():
     """Root endpoint - Health check"""
-    logger.info("Root endpoint accessed")
     return {
         "status": "online",
         "service": "M-Coffee ML Microservice",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "version": "2.0.0",
+        "timestamp": datetime.now().isoformat(),
+        "endpoints": {
+            "health": "/health",
+            "date_info": "/api/v1/date-info",
+            "favorite_menu": "/api/v1/favorite-menu",
+            "purchase_pattern": "/api/v1/purchase-pattern",
+            "sales_forecast": "/api/v1/sales-forecast"
+        }
     }
 
 @app.get("/health")
 async def health():
     """Health check endpoint"""
-    logger.info("Health check accessed")
-    
-    # Test database connection
     try:
         from db.connection import DatabaseConnection
         
@@ -110,31 +113,65 @@ async def health():
         "timestamp": datetime.now().isoformat()
     }
 
-# ==================== ENDPOINT 1: PREDIKSI MENU FAVORIT ====================
+# ==================== NEW: DATE INFO ENDPOINT ====================
+
+@app.get("/api/v1/date-info")
+async def get_date_info():
+    """
+    Get available date range dari database
+    Gunakan endpoint ini untuk mengetahui range tanggal yang valid
+    """
+    logger.info("[GET] /api/v1/date-info")
+    
+    try:
+        date_info = await asyncio.to_thread(
+            FavoriteMenuAnalyzer.get_available_date_range
+        )
+        
+        if not date_info:
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "success": False,
+                    "message": "Tidak ada data transaksi di database",
+                    "data": None
+                }
+            )
+        
+        return JSONResponse(
+            status_code=200,
+            content={
+                "success": True,
+                "message": "Date range berhasil diambil",
+                "data": date_info,
+                "suggestion": f"Gunakan start_date >= {date_info.get('min_date')} dan end_date <= {date_info.get('max_date')}"
+            }
+        )
+        
+    except Exception as e:
+        logger.error(f"[ERROR] {str(e)}", exc_info=True)
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "message": str(e)}
+        )
+
+# ==================== ENDPOINT 1: FAVORITE MENU ====================
 
 @app.get("/api/v1/favorite-menu")
 async def get_favorite_menu(
-    start_date: str = Query(..., description="Format: YYYY-MM-DD"),
-    end_date: str = Query(..., description="Format: YYYY-MM-DD")
+    start_date: str = Query(None, description="Format: YYYY-MM-DD (optional, auto-detect jika kosong)"),
+    end_date: str = Query(None, description="Format: YYYY-MM-DD (optional, auto-detect jika kosong)")
 ):
-    """
-    Prediksi Menu Favorit berdasarkan frekuensi pembelian
-    """
     logger.info("=" * 60)
     logger.info(f"[GET] /api/v1/favorite-menu")
-    logger.info(f"  start_date: {start_date}")
-    logger.info(f"  end_date: {end_date}")
+    logger.info(f"  start_date: {start_date or 'AUTO'}")
+    logger.info(f"  end_date: {end_date or 'AUTO'}")
     
     try:
-        # Validasi tanggal lebih ketat
-        start = datetime.strptime(start_date, '%Y-%m-%d')
-        end = datetime.strptime(end_date, '%Y-%m-%d')
-        
-        if start > end:
-            raise ValueError("start_date tidak boleh lebih besar dari end_date")
-        
-        if (end - start).days > 365:
-            raise ValueError("Range tanggal tidak boleh lebih dari 365 hari")
+        # Jika salah satu kosong, set keduanya None untuk auto-detect
+        if start_date is None or end_date is None:
+            start_date = None
+            end_date = None
         
         # Jalankan analyzer dengan timeout
         logger.info("[PROCESSING] Running FavoriteMenuAnalyzer...")
@@ -146,49 +183,55 @@ async def get_favorite_menu(
         logger.info(f"[SUCCESS] Response: success={result.get('success')}")
         logger.info("=" * 60)
         
-        return result
+        return JSONResponse(status_code=200, content=result)
         
     except asyncio.TimeoutError:
         logger.error("[TIMEOUT] Analyzer timeout")
-        raise HTTPException(
-            status_code=504, 
-            detail="Analisis timeout - data terlalu besar atau query terlalu lama"
+        return JSONResponse(
+            status_code=504,
+            content={"success": False, "message": "Analisis timeout - data terlalu besar atau query terlalu lama"}
         )
-    except ValueError as e:
-        logger.error(f"[ERROR] Validation error: {str(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"[ERROR] {str(e)}", exc_info=True)
-        raise HTTPException(
-            status_code=500, 
-            detail=f"Internal server error: {str(e)}"
+        return JSONResponse(
+            status_code=500,
+            content={"success": False, "message": f"Internal server error: {str(e)}"}
         )
 
-# ==================== ENDPOINT 2: IDENTIFIKASI POLA PEMBELIAN ====================
+# ==================== ENDPOINT 2: PURCHASE PATTERN ====================
 
 @app.get("/api/v1/purchase-pattern")
 async def get_purchase_pattern(
-    start_date: str = Query(..., description="Format: YYYY-MM-DD"),
-    end_date: str = Query(..., description="Format: YYYY-MM-DD")
+    start_date: str = Query(None, description="Format: YYYY-MM-DD (optional)"),
+    end_date: str = Query(None, description="Format: YYYY-MM-DD (optional)")
 ):
-    """
-    Identifikasi Pola Pembelian menggunakan Market Basket Analysis
-    """
     logger.info("=" * 60)
     logger.info(f"[GET] /api/v1/purchase-pattern")
-    logger.info(f"  start_date: {start_date}")
-    logger.info(f"  end_date: {end_date}")
+    logger.info(f"  start_date: {start_date or 'AUTO'}")
+    logger.info(f"  end_date: {end_date or 'AUTO'}")
     
     try:
+        # Auto-detect jika kosong (jalankan di thread supaya tidak blok event loop)
+        if start_date is None or end_date is None:
+            date_info = await asyncio.to_thread(FavoriteMenuAnalyzer.get_available_date_range)
+            if date_info and isinstance(date_info, dict):
+                start_date = date_info.get('min_date')
+                end_date = date_info.get('max_date')
+                logger.info(f"Auto-detected: {start_date} to {end_date}")
+            else:
+                logger.error("Tidak ada data transaksi di database (date_info invalid)")
+                return JSONResponse(status_code=400, content={
+                    "success": False,
+                    "message": "Tidak ada data transaksi di database"
+                })
+        
         # Validasi tanggal
         start = datetime.strptime(start_date, '%Y-%m-%d')
         end = datetime.strptime(end_date, '%Y-%m-%d')
         
         if start > end:
-            raise ValueError("start_date tidak boleh lebih besar dari end_date")
-        
-        if (end - start).days > 365:
-            raise ValueError("Range tanggal tidak boleh lebih dari 365 hari")
+            logger.error("start_date lebih besar dari end_date")
+            return JSONResponse(status_code=400, content={"success": False, "message": "start_date tidak boleh lebih besar dari end_date"})
         
         # Jalankan analyzer dengan timeout
         logger.info("[PROCESSING] Running PurchasePatternAnalyzer...")
@@ -200,34 +243,28 @@ async def get_purchase_pattern(
         logger.info(f"[SUCCESS] Response: success={result.get('success')}")
         logger.info("=" * 60)
         
-        return result
+        return JSONResponse(status_code=200, content=result)
         
     except asyncio.TimeoutError:
         logger.error("[TIMEOUT] Analyzer timeout")
-        raise HTTPException(
-            status_code=504, 
-            detail="Analisis timeout - data terlalu besar atau query terlalu lama"
+        return JSONResponse(
+            status_code=504,
+            content={"success": False, "message": "Analisis timeout - data terlalu besar atau query terlalu lama"}
         )
     except ValueError as e:
         logger.error(f"[ERROR] Validation error: {str(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
+        return JSONResponse(status_code=400, content={"success": False, "message": str(e)})
     except Exception as e:
         logger.error(f"[ERROR] {str(e)}", exc_info=True)
-        raise HTTPException(
-            status_code=500, 
-            detail=f"Internal server error: {str(e)}"
-        )
+        return JSONResponse(status_code=500, content={"success": False, "message": f"Internal server error: {str(e)}"})
 
-# ==================== ENDPOINT 3: PREDIKSI TREN PENJUALAN ====================
+# ==================== ENDPOINT 3: SALES FORECAST ====================
 
 @app.get("/api/v1/sales-forecast")
 async def get_sales_forecast(
     product_id: int = Query(None, description="ID produk (None untuk semua produk)"),
     forecast_days: int = Query(30, description="Jumlah hari prediksi (default: 30)")
 ):
-    """
-    Prediksi Tren Penjualan menggunakan Time Series Forecasting (ARIMA)
-    """
     logger.info("=" * 60)
     logger.info(f"[GET] /api/v1/sales-forecast")
     logger.info(f"  product_id: {product_id}")
@@ -242,52 +279,55 @@ async def get_sales_forecast(
         logger.info("[PROCESSING] Running SalesForecastAnalyzer...")
         result = await asyncio.wait_for(
             asyncio.to_thread(SalesForecastAnalyzer.forecast, product_id, forecast_days),
-            timeout=90.0  # ARIMA butuh waktu lebih lama
+            timeout=90.0
         )
         
         logger.info(f"[SUCCESS] Response: success={result.get('success')}")
         logger.info("=" * 60)
         
-        return result
+        return JSONResponse(status_code=200, content=result)
         
     except asyncio.TimeoutError:
         logger.error("[TIMEOUT] Forecast timeout")
-        raise HTTPException(
-            status_code=504, 
-            detail="Prediksi timeout - model ARIMA memakan waktu terlalu lama"
+        return JSONResponse(
+            status_code=504,
+            content={"success": False, "message": "Prediksi timeout - model ARIMA memakan waktu terlalu lama"}
         )
     except ValueError as e:
         logger.error(f"[ERROR] Validation error: {str(e)}")
-        raise HTTPException(status_code=400, detail=str(e))
+        return JSONResponse(status_code=400, content={"success": False, "message": str(e)})
     except Exception as e:
         logger.error(f"[ERROR] {str(e)}", exc_info=True)
-        raise HTTPException(
-            status_code=500, 
-            detail=f"Internal server error: {str(e)}"
-        )
+        return JSONResponse(status_code=500, content={"success": False, "message": f"Internal server error: {str(e)}"})
 
 # ==================== ERROR HANDLERS ====================
 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request, exc):
     logger.error(f"HTTP Exception: {exc.status_code} - {exc.detail}")
-    return {
-        "success": False,
-        "error": exc.detail,
-        "status_code": exc.status_code,
-        "timestamp": datetime.now().isoformat()
-    }
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": exc.detail,
+            "status_code": exc.status_code,
+            "timestamp": datetime.now().isoformat()
+        }
+    )
 
 @app.exception_handler(Exception)
 async def general_exception_handler(request, exc):
     logger.error(f"Unhandled Exception: {str(exc)}", exc_info=True)
-    return {
-        "success": False,
-        "error": "Internal server error",
-        "detail": str(exc),
-        "status_code": 500,
-        "timestamp": datetime.now().isoformat()
-    }
+    return JSONResponse(
+        status_code=500,
+        content={
+            "success": False,
+            "error": "Internal server error",
+            "detail": str(exc),
+            "status_code": 500,
+            "timestamp": datetime.now().isoformat()
+        }
+    )
 
 if __name__ == "__main__":
     import uvicorn
