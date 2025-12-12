@@ -3142,3 +3142,403 @@ ValueError: invalid literal for int() with base 10: 'total_orders'
 2025-12-11 23:18:55 - app - INFO - shutdown_event:71 - ============================================================
 2025-12-11 23:18:55 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
 2025-12-11 23:18:55 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-12 01:15:04 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 01:15:05 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 01:15:06 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 01:15:06 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 01:15:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:15:07 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:15:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-12 01:15:08 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:15:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-12 01:15:10 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:15:11 - app - ERROR - startup_event:66 - [WARNING] Startup check failed: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:15:12 - app - INFO - startup_event:67 - Server will start but database may not be available
+2025-12-12 01:48:27 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 01:48:27 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 01:48:27 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 01:48:27 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 01:48:27 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 01:48:28 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 01:48:28 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 01:48:28 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 01:48:28 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:48:28 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:48:29 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-12 01:48:29 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:48:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-12 01:48:31 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:48:31 - models.favorite_menu - ERROR - analyze:203 - Error in FavoriteMenuAnalyzer: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 27, in get_connection
+    conn = pymysql.connect(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 358, in __init__
+    self.connect()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 664, in connect
+    self._request_authentication()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 954, in _request_authentication
+    auth_packet = self._read_packet()
+                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet.raise_for_error()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\protocol.py", line 221, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\err.py", line 143, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1049, "Unknown database 'm-coffee'")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\favorite_menu.py", line 122, in analyze
+    df = DatabaseConnection.fetch_df(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 61, in fetch_df
+    with DatabaseConnection.get_connection(use_dict_cursor=False) as conn:
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 49, in get_connection
+    raise Exception(f"Database connection failed after {retries} attempts: {e}")
+Exception: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:48:31 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-12 01:48:31 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 01:52:10 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 01:52:10 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 01:52:10 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 01:52:10 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 01:52:10 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 01:52:10 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 01:52:10 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 01:52:10 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 01:52:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:52:10 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:52:12 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-12 01:52:12 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:52:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-12 01:52:17 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:52:17 - models.favorite_menu - ERROR - analyze:203 - Error in FavoriteMenuAnalyzer: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 27, in get_connection
+    conn = pymysql.connect(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 358, in __init__
+    self.connect()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 664, in connect
+    self._request_authentication()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 954, in _request_authentication
+    auth_packet = self._read_packet()
+                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet.raise_for_error()
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\protocol.py", line 221, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\err.py", line 143, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1049, "Unknown database 'm-coffee'")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\favorite_menu.py", line 122, in analyze
+    df = DatabaseConnection.fetch_df(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 61, in fetch_df
+    with DatabaseConnection.get_connection(use_dict_cursor=False) as conn:
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 49, in get_connection
+    raise Exception(f"Database connection failed after {retries} attempts: {e}")
+Exception: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:52:18 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
+2025-12-12 01:52:19 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 01:52:19 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-12 01:52:19 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-12 01:52:19 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-12 01:55:47 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 01:55:48 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 01:55:48 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 01:55:48 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 01:55:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:55:50 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:55:50 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-12 01:55:50 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-12 01:55:50 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-12 01:55:51 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-12 02:02:12 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 02:02:12 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 02:02:14 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 02:02:14 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 02:02:15 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:02:16 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:02:17 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-12 02:02:55 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 02:02:55 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 02:02:56 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 02:02:56 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 02:02:57 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 02:02:57 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 02:02:58 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 02:02:58 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 02:02:59 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:03:00 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:03:02 - db.connection - INFO - fetch_df:65 - Query executed in 3.23s, rows: 3
+2025-12-12 02:03:02 - models.favorite_menu - INFO - analyze:123 - Query completed in 3.94s - Rows: 3
+2025-12-12 02:03:02 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
+2025-12-12 02:03:03 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 5.45s
+2025-12-12 02:03:03 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 02:03:03 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 02:29:26 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 02:29:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:29:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:29:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.14s, rows: 7
+2025-12-12 02:29:26 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 02:29:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:29:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:29:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.11s, rows: 3
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-12 02:41:11 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-12 02:41:11 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:41:11 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:41:11 - db.connection - INFO - fetch_df:65 - Query executed in 0.21s, rows: 3
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=False
+2025-12-12 02:41:11 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-12 02:52:41 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-12 02:52:41 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-12 02:52:41 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-12 02:52:41 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-12 02:52:41 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-12 02:52:41 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-12 02:52:41 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:52:41 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:52:42 - db.connection - INFO - fetch_df:65 - Query executed in 0.41s, rows: 1041
+2025-12-12 02:52:43 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
+2025-12-12 02:52:43 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 02:54:05 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 02:54:05 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:54:05 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:54:05 - db.connection - INFO - fetch_df:65 - Query executed in 0.20s, rows: 10
+2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.31s - Rows: 10
+2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
+2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.37s
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 02:54:05 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 02:54:18 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 02:54:18 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:54:18 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:54:18 - db.connection - INFO - fetch_df:65 - Query executed in 0.15s, rows: 10
+2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.17s - Rows: 10
+2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
+2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.21s
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 02:54:18 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
+2025-12-12 02:54:46 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
+2025-12-12 02:54:46 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 02:54:46 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 02:54:46 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:54:46 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:54:47 - db.connection - INFO - fetch_df:65 - Query executed in 0.69s, rows: 208
+2025-12-12 02:54:49 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 02:54:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:54:49 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:54:49 - db.connection - INFO - fetch_df:65 - Query executed in 0.65s, rows: 1
+2025-12-12 02:54:50 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 02:54:50 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
+2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
+2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 02:57:20 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 02:57:20 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:57:20 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:57:20 - db.connection - INFO - fetch_df:65 - Query executed in 0.34s, rows: 208
+2025-12-12 02:57:21 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 02:57:21 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:57:21 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:57:21 - db.connection - INFO - fetch_df:65 - Query executed in 0.39s, rows: 1
+2025-12-12 02:57:21 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 02:57:22 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:58:13 - app - INFO - shutdown_event:71 - ============================================================
+2025-12-12 02:58:13 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
+2025-12-12 02:58:14 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-12 13:40:24 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 13:40:25 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 13:40:25 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 13:40:25 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 13:40:25 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 13:40:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 13:40:26 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-12 13:48:30 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 13:48:30 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 13:48:30 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 13:48:30 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 13:48:31 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 13:48:31 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 13:48:31 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 13:48:31 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 13:48:32 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 13:48:32 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 13:48:32 - db.connection - INFO - fetch_df:65 - Query executed in 0.68s, rows: 10
+2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.94s - Rows: 10
+2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
+2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 1.54s
+2025-12-12 13:48:33 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 13:48:33 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
+2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
+2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 13:49:24 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 13:49:24 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 13:49:24 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 13:49:24 - db.connection - INFO - fetch_df:65 - Query executed in 0.18s, rows: 208
+2025-12-12 13:49:25 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 13:49:25 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 13:49:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 13:49:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.32s, rows: 1
+2025-12-12 13:49:26 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 13:49:26 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 22:33:21 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 22:33:22 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 22:33:22 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
+2025-12-12 22:33:22 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
+2025-12-12 22:33:22 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
+2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 22:33:22 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 22:33:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 22:33:22 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 22:33:22 - db.connection - INFO - fetch_df:65 - Query executed in 0.49s, rows: 10
+2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.59s - Rows: 10
+2025-12-12 22:33:23 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.06s
+2025-12-12 22:33:23 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.85s
+2025-12-12 22:33:23 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 22:33:23 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 22:33:53 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-12 22:33:53 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-12 22:33:53 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-12 22:33:53 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-12 22:33:53 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-12 22:33:53 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-12 22:33:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 22:33:53 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 22:33:53 - db.connection - INFO - fetch_df:65 - Query executed in 0.36s, rows: 1041
+2025-12-12 22:33:56 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
+2025-12-12 22:33:56 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-12 22:34:18 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
+2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
+2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 22:34:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 22:34:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 22:34:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 22:34:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 208
+2025-12-12 22:34:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 22:34:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 22:34:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 22:34:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.18s, rows: 1
+2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 22:34:20 - app - INFO - get_purchase_pattern:244 - ============================================================
