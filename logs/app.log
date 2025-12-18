@@ -3226,3 +3226,151 @@ ValueError: invalid literal for int() with base 10: 'total_orders'
 2025-12-12 02:11:33 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 1039
 2025-12-12 02:11:34 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
 2025-12-12 02:11:34 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-18 23:18:53 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:18:53 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:18:53 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:18:53 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:18:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:18:57 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:18:58 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-18 23:19:02 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:04 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-18 23:19:08 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:08 - app - ERROR - startup_event:67 - [WARNING] Startup check failed: Database connection failed after 3 attempts: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:08 - app - INFO - startup_event:68 - Server will start but database may not be available
+2025-12-18 23:25:29 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:25:29 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:25:29 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:25:29 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:25:29 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:25:29 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image = Image.open(BytesIO(image_data))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    image_rgb = FaceRecognitionModel.decode_base64_image(base64_image)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    raise ValueError(f"Invalid base64 image format: {e}")
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:25:29 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:25:29 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:32:15 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:32:15 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:32:15 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:32:15 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:32:16 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:32:16 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image = Image.open(BytesIO(image_data))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    image_rgb = FaceRecognitionModel.decode_base64_image(base64_image)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    raise ValueError(f"Invalid base64 image format: {e}")
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:32:16 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:32:16 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:32:38 - app - INFO - check_face_registered:221 - [GET] /api/v1/face/check/1
+2025-12-18 23:32:38 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:32:38 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:35:28 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:35:28 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:35:28 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:35:28 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:35:28 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:35:28 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image_data = base64.b64decode(base64_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    return image_rgb
+                ^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    except Exception as pil_error:
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:35:28 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:35:28 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:35:28 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-18 23:35:28 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-18 23:35:28 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-18 23:35:42 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:35:42 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:35:42 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:35:42 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:35:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:35:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:35:42 - app - INFO - startup_event:64 - [OK] Database connection successful
