@@ -3142,3 +3142,87 @@ ValueError: invalid literal for int() with base 10: 'total_orders'
 2025-12-11 23:18:55 - app - INFO - shutdown_event:71 - ============================================================
 2025-12-11 23:18:55 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
 2025-12-11 23:18:55 - app - INFO - shutdown_event:73 - ============================================================
+2025-12-12 01:28:01 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 01:28:01 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 01:28:01 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 01:28:01 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 01:28:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:28:02 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:28:02 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:167 -   start_date: 2025-10-01
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-01
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 01:29:15 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-12 01:29:15 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:29:15 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:29:15 - db.connection - INFO - fetch_df:65 - Query executed in 0.15s, rows: 10
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.15s - Rows: 10
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.18s
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 01:31:46 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 01:31:46 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:31:46 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:31:46 - db.connection - INFO - fetch_df:65 - Query executed in 0.24s, rows: 425
+2025-12-12 01:31:47 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 01:31:47 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:31:47 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:31:47 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-12 01:31:47 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 01:31:47 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 02:08:41 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 02:08:41 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:08:41 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:08:41 - db.connection - INFO - fetch_df:65 - Query executed in 0.22s, rows: 425
+2025-12-12 02:08:42 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 02:08:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:08:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:08:42 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 1
+2025-12-12 02:08:42 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 02:08:42 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-12 02:11:33 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-12 02:11:33 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:11:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:11:33 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 1039
+2025-12-12 02:11:34 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
+2025-12-12 02:11:34 - app - INFO - get_sales_forecast:286 - ============================================================
