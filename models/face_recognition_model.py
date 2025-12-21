@@ -150,6 +150,7 @@ class FaceRecognitionModel:
                 "user_id": user_id,
                 "user_name": user[1] if user else None,
                 "faces_detected": 1,
+                "encoding": encoding_json,
                 "encoding_size": len(encoding_list),
                 "registered_at": datetime.now().isoformat()
             }
