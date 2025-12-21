@@ -3142,403 +3142,1446 @@ ValueError: invalid literal for int() with base 10: 'total_orders'
 2025-12-11 23:18:55 - app - INFO - shutdown_event:71 - ============================================================
 2025-12-11 23:18:55 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
 2025-12-11 23:18:55 - app - INFO - shutdown_event:73 - ============================================================
-2025-12-12 01:15:04 - app - INFO - startup_event:50 - ============================================================
-2025-12-12 01:15:05 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
-2025-12-12 01:15:06 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
-2025-12-12 01:15:06 - app - INFO - startup_event:53 - ============================================================
-2025-12-12 01:15:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 01:15:07 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:15:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
-2025-12-12 01:15:08 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:15:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
-2025-12-12 01:15:10 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:15:11 - app - ERROR - startup_event:66 - [WARNING] Startup check failed: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:15:12 - app - INFO - startup_event:67 - Server will start but database may not be available
-2025-12-12 01:48:27 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 01:48:27 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 01:48:27 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 01:48:27 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 01:48:27 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 01:48:28 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 01:48:28 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 01:48:28 - db.connection - INFO - fetch_df:58 - Query: 
+2025-12-12 01:28:01 - app - INFO - startup_event:50 - ============================================================
+2025-12-12 01:28:01 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
+2025-12-12 01:28:01 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
+2025-12-12 01:28:01 - app - INFO - startup_event:53 - ============================================================
+2025-12-12 01:28:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:28:02 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:28:02 - app - INFO - startup_event:63 - [OK] Database connection successful
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:165 - ============================================================
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:167 -   start_date: 2025-10-01
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-01
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-10-01 to 2025-12-01
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-12 01:29:15 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
                     p.id,
                     p.name,
                     c...
-2025-12-12 01:48:28 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 01:48:28 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:48:29 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
-2025-12-12 01:48:29 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:48:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
-2025-12-12 01:48:31 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:48:31 - models.favorite_menu - ERROR - analyze:203 - Error in FavoriteMenuAnalyzer: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+2025-12-12 01:29:15 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:29:15 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:29:15 - db.connection - INFO - fetch_df:65 - Query executed in 0.15s, rows: 10
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.15s - Rows: 10
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
+2025-12-12 01:29:15 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.18s
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
+2025-12-12 01:29:15 - app - INFO - get_favorite_menu:184 - ============================================================
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-12 01:31:46 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 01:31:46 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 01:31:46 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:31:46 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:31:46 - db.connection - INFO - fetch_df:65 - Query executed in 0.24s, rows: 425
+2025-12-12 01:31:47 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 01:31:47 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 01:31:47 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 01:31:47 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-12 01:31:47 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 01:31:47 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:208 - ============================================================
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-10-01
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-01
+2025-12-12 02:08:41 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-12 02:08:41 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-12 02:08:41 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:08:41 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:08:41 - db.connection - INFO - fetch_df:65 - Query executed in 0.22s, rows: 425
+2025-12-12 02:08:42 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-12 02:08:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:08:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:08:42 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 1
+2025-12-12 02:08:42 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
+2025-12-12 02:08:42 - app - INFO - get_purchase_pattern:244 - ============================================================
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:268 - ============================================================
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:270 -   product_id: None
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
+2025-12-12 02:11:33 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-12 02:11:33 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-12 02:11:33 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-12 02:11:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-12 02:11:33 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 1039
+2025-12-12 02:11:34 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
+2025-12-12 02:11:34 - app - INFO - get_sales_forecast:286 - ============================================================
+2025-12-18 23:18:53 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:18:53 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:18:53 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:18:53 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:18:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:18:57 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:18:58 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-18 23:19:02 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:04 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-18 23:19:08 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:08 - app - ERROR - startup_event:67 - [WARNING] Startup check failed: Database connection failed after 3 attempts: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-18 23:19:08 - app - INFO - startup_event:68 - Server will start but database may not be available
+2025-12-18 23:25:29 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:25:29 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:25:29 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:25:29 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:25:29 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:25:29 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
 Traceback (most recent call last):
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 27, in get_connection
-    conn = pymysql.connect(
-           ^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 358, in __init__
-    self.connect()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 664, in connect
-    self._request_authentication()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 954, in _request_authentication
-    auth_packet = self._read_packet()
-                  ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 772, in _read_packet
-    packet.raise_for_error()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\protocol.py", line 221, in raise_for_error
-    err.raise_mysql_exception(self._data)
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\err.py", line 143, in raise_mysql_exception
-    raise errorclass(errno, errval)
-pymysql.err.OperationalError: (1049, "Unknown database 'm-coffee'")
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image = Image.open(BytesIO(image_data))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
 
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\favorite_menu.py", line 122, in analyze
-    df = DatabaseConnection.fetch_df(query)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 61, in fetch_df
-    with DatabaseConnection.get_connection(use_dict_cursor=False) as conn:
-  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
-    return next(self.gen)
-           ^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 49, in get_connection
-    raise Exception(f"Database connection failed after {retries} attempts: {e}")
-Exception: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:48:31 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
-2025-12-12 01:48:31 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 01:52:10 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 01:52:10 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 01:52:10 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 01:52:10 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 01:52:10 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 01:52:10 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 01:52:10 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 01:52:10 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    p.id,
-                    p.name,
-                    c...
-2025-12-12 01:52:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 01:52:10 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:52:12 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
-2025-12-12 01:52:12 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:52:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
-2025-12-12 01:52:17 - db.connection - WARNING - get_connection:45 - Connection attempt 3 failed: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:52:17 - models.favorite_menu - ERROR - analyze:203 - Error in FavoriteMenuAnalyzer: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    image_rgb = FaceRecognitionModel.decode_base64_image(base64_image)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    raise ValueError(f"Invalid base64 image format: {e}")
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:25:29 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:25:29 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:32:15 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:32:15 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:32:15 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:32:15 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:32:16 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:32:16 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
 Traceback (most recent call last):
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 27, in get_connection
-    conn = pymysql.connect(
-           ^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 358, in __init__
-    self.connect()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 664, in connect
-    self._request_authentication()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 954, in _request_authentication
-    auth_packet = self._read_packet()
-                  ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\connections.py", line 772, in _read_packet
-    packet.raise_for_error()
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\protocol.py", line 221, in raise_for_error
-    err.raise_mysql_exception(self._data)
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\venv\Lib\site-packages\pymysql\err.py", line 143, in raise_mysql_exception
-    raise errorclass(errno, errval)
-pymysql.err.OperationalError: (1049, "Unknown database 'm-coffee'")
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image = Image.open(BytesIO(image_data))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
 
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\favorite_menu.py", line 122, in analyze
-    df = DatabaseConnection.fetch_df(query)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 61, in fetch_df
-    with DatabaseConnection.get_connection(use_dict_cursor=False) as conn:
-  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
-    return next(self.gen)
-           ^^^^^^^^^^^^^^
-  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 49, in get_connection
-    raise Exception(f"Database connection failed after {retries} attempts: {e}")
-Exception: Database connection failed after 3 attempts: (1049, "Unknown database 'm-coffee'")
-2025-12-12 01:52:18 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=False
-2025-12-12 01:52:19 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 01:52:19 - app - INFO - shutdown_event:71 - ============================================================
-2025-12-12 01:52:19 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
-2025-12-12 01:52:19 - app - INFO - shutdown_event:73 - ============================================================
-2025-12-12 01:55:47 - app - INFO - startup_event:50 - ============================================================
-2025-12-12 01:55:48 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
-2025-12-12 01:55:48 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
-2025-12-12 01:55:48 - app - INFO - startup_event:53 - ============================================================
-2025-12-12 01:55:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 01:55:50 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 01:55:50 - app - INFO - startup_event:63 - [OK] Database connection successful
-2025-12-12 01:55:50 - app - INFO - shutdown_event:71 - ============================================================
-2025-12-12 01:55:50 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
-2025-12-12 01:55:51 - app - INFO - shutdown_event:73 - ============================================================
-2025-12-12 02:02:12 - app - INFO - startup_event:50 - ============================================================
-2025-12-12 02:02:12 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
-2025-12-12 02:02:14 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
-2025-12-12 02:02:14 - app - INFO - startup_event:53 - ============================================================
-2025-12-12 02:02:15 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:02:16 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:02:17 - app - INFO - startup_event:63 - [OK] Database connection successful
-2025-12-12 02:02:55 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 02:02:55 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 02:02:56 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 02:02:56 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 02:02:57 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 02:02:57 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 02:02:58 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 02:02:58 - db.connection - INFO - fetch_df:58 - Query: 
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    image_rgb = FaceRecognitionModel.decode_base64_image(base64_image)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    raise ValueError(f"Invalid base64 image format: {e}")
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:32:16 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:32:16 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:32:38 - app - INFO - check_face_registered:221 - [GET] /api/v1/face/check/1
+2025-12-18 23:32:38 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:32:38 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:35:28 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:35:28 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:35:28 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:35:28 - models.face_recognition_model - INFO - register_face:60 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:35:28 - models.face_recognition_model - ERROR - decode_base64_image:44 - Error decoding base64 image: Truncated File Read
+2025-12-18 23:35:28 - models.face_recognition_model - ERROR - register_face:136 - [REGISTER ERROR] Invalid base64 image format: Truncated File Read
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 36, in decode_base64_image
+    image_data = base64.b64decode(base64_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3539, in open
+    im = _open_core(fp, filename, prefix, formats)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\Image.py", line 3527, in _open_core
+    im = factory(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 856, in jpeg_factory
+    im = JpegImageFile(fp, filename)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 148, in __init__
+    self._open()
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 376, in _open
+    handler(self, i)
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\JpegImagePlugin.py", line 74, in APP
+    s = ImageFile._safe_read(self.fp, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\.venv\Lib\site-packages\PIL\ImageFile.py", line 711, in _safe_read
+    raise OSError(msg)
+OSError: Truncated File Read
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 63, in register_face
+    return image_rgb
+                ^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\face_recognition_model.py", line 45, in decode_base64_image
+    except Exception as pil_error:
+ValueError: Invalid base64 image format: Truncated File Read
+2025-12-18 23:35:28 - app - INFO - register_face:148 - [REGISTER] Result: Error saat registrasi wajah: Invalid base64 image format: Truncated File Read
+2025-12-18 23:35:28 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:35:28 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-18 23:35:28 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-18 23:35:28 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-18 23:35:42 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:35:42 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:35:42 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:35:42 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:35:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:35:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:35:42 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-18 23:39:30 - app - INFO - register_face:136 - ============================================================
+2025-12-18 23:39:30 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-18 23:39:30 - app - INFO - register_face:138 -   user_id: 1
+2025-12-18 23:39:30 - models.face_recognition_model - INFO - register_face:82 - [REGISTER] Starting face registration for user_id: 1
+2025-12-18 23:39:30 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33857 bytes
+2025-12-18 23:39:30 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-18 23:39:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:39:32 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:39:32 - models.face_recognition_model - INFO - register_face:145 - [REGISTER] Success for user_id: 1
+2025-12-18 23:39:32 - app - INFO - register_face:148 - [REGISTER] Result: Wajah berhasil didaftarkan
+2025-12-18 23:39:32 - app - INFO - register_face:149 - ============================================================
+2025-12-18 23:39:32 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-18 23:39:32 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-18 23:39:32 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-18 23:39:44 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:39:44 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:39:44 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:39:44 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:39:44 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:39:45 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:39:45 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-18 23:39:45 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-18 23:39:45 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-18 23:39:45 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-18 23:39:57 - app - INFO - startup_event:51 - ============================================================
+2025-12-18 23:39:57 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-18 23:39:57 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-18 23:39:57 - app - INFO - startup_event:54 - ============================================================
+2025-12-18 23:39:57 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:39:57 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:39:57 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-18 23:41:01 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-18 23:41:01 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-18 23:41:01 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-18 23:41:01 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-18 23:41:01 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32905 bytes
+2025-12-18 23:41:01 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-18 23:41:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:41:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:41:03 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-18 23:41:03 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.1978
+2025-12-18 23:41:03 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.1978)
+2025-12-18 23:41:03 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-18 23:41:03 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-18 23:41:44 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-18 23:41:44 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-18 23:41:44 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-18 23:41:44 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-18 23:41:44 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33449 bytes
+2025-12-18 23:41:44 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-18 23:41:45 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-18 23:41:45 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-18 23:41:45 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-18 23:41:45 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.7357
+2025-12-18 23:41:45 - models.face_recognition_model - INFO - authenticate_face:277 - [AUTH] FAILED - Best distance: 0.7357 (threshold: 0.6)
+2025-12-18 23:41:45 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-18 23:41:45 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:16:42 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:16:42 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:16:42 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:16:42 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:16:42 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35321 bytes
+2025-12-19 00:16:42 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:16:44 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:16:44 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:16:44 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:16:44 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.3317
+2025-12-19 00:16:44 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3317)
+2025-12-19 00:16:44 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:16:44 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:17:02 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:17:02 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:17:02 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:17:02 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:17:02 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32201 bytes
+2025-12-19 00:17:02 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:17:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:17:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:17:03 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:17:03 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.2594
+2025-12-19 00:17:03 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2594)
+2025-12-19 00:17:03 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:17:03 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:19:04 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:19:04 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:19:04 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:19:04 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:19:04 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33812 bytes
+2025-12-19 00:19:04 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:19:06 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:19:06 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:19:06 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:19:06 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.4045
+2025-12-19 00:19:06 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.4045)
+2025-12-19 00:19:06 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:19:06 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:21:17 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:21:17 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:21:17 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:21:17 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:21:17 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 31659 bytes
+2025-12-19 00:21:17 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:21:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:21:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:21:19 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:21:19 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.4359
+2025-12-19 00:21:19 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.4359)
+2025-12-19 00:21:19 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:21:19 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:22:21 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:22:21 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:22:21 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:22:21 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:22:21 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33127 bytes
+2025-12-19 00:22:21 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:22:23 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:22:23 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:22:23 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:22:23 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.2646
+2025-12-19 00:22:23 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2646)
+2025-12-19 00:22:23 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:22:23 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:22:51 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:22:51 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:22:51 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:22:51 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:22:51 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32270 bytes
+2025-12-19 00:22:51 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:22:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:22:53 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:22:53 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:22:53 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.6468
+2025-12-19 00:22:53 - models.face_recognition_model - INFO - authenticate_face:277 - [AUTH] FAILED - Best distance: 0.6468 (threshold: 0.6)
+2025-12-19 00:22:53 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 00:22:53 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:23:01 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:23:01 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:23:01 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:23:01 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:23:01 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34626 bytes
+2025-12-19 00:23:01 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:23:02 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:23:02 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:23:02 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:23:02 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.2844
+2025-12-19 00:23:02 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2844)
+2025-12-19 00:23:02 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:23:02 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 00:32:14 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 00:32:14 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 00:32:14 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 00:32:14 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 00:32:14 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32152 bytes
+2025-12-19 00:32:14 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 00:32:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 00:32:16 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 00:32:16 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 00:32:16 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.3511
+2025-12-19 00:32:16 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3511)
+2025-12-19 00:32:16 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 00:32:16 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 01:51:04 - app - INFO - register_face:136 - ============================================================
+2025-12-19 01:51:04 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-19 01:51:04 - app - INFO - register_face:138 -   user_id: 8
+2025-12-19 01:51:04 - models.face_recognition_model - INFO - register_face:82 - [REGISTER] Starting face registration for user_id: 8
+2025-12-19 01:51:04 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 26407 bytes
+2025-12-19 01:51:04 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 01:51:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 01:51:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 01:51:07 - models.face_recognition_model - INFO - register_face:145 - [REGISTER] Success for user_id: 8
+2025-12-19 01:51:07 - app - INFO - register_face:148 - [REGISTER] Result: Wajah berhasil didaftarkan
+2025-12-19 01:51:07 - app - INFO - register_face:149 - ============================================================
+2025-12-19 01:52:02 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-19 01:52:02 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-19 01:52:02 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-19 02:21:38 - app - INFO - startup_event:51 - ============================================================
+2025-12-19 02:21:38 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-19 02:21:38 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-19 02:21:38 - app - INFO - startup_event:54 - ============================================================
+2025-12-19 02:21:38 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:21:38 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:21:38 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-19 02:21:48 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:21:48 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:21:48 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:21:48 - models.face_recognition_model - INFO - authenticate_face:177 - [AUTH] Starting face authentication
+2025-12-19 02:21:48 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35236 bytes
+2025-12-19 02:21:49 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:21:50 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:21:50 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:21:50 - models.face_recognition_model - INFO - authenticate_face:233 - [AUTH] Comparing against 1 registered faces
+2025-12-19 02:21:50 - models.face_recognition_model - INFO - authenticate_face:247 - [AUTH] User 1 (Admin): distance = 0.3141
+2025-12-19 02:21:50 - models.face_recognition_model - INFO - authenticate_face:260 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3141)
+2025-12-19 02:21:50 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:21:50 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:31:27 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-19 02:31:27 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-19 02:31:27 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-19 02:31:45 - app - INFO - startup_event:51 - ============================================================
+2025-12-19 02:31:45 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-19 02:31:45 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-19 02:31:45 - app - INFO - startup_event:54 - ============================================================
+2025-12-19 02:31:45 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:31:45 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:31:45 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-19 02:35:10 - app - INFO - register_face:136 - ============================================================
+2025-12-19 02:35:10 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-19 02:35:10 - app - INFO - register_face:138 -   user_id: 9
+2025-12-19 02:35:10 - models.face_recognition_model - INFO - register_face:82 - [REGISTER] Starting face registration for user_id: 9
+2025-12-19 02:35:10 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 29403 bytes
+2025-12-19 02:35:10 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:35:12 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:35:12 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:35:12 - models.face_recognition_model - INFO - register_face:145 - [REGISTER] Success for user_id: 9
+2025-12-19 02:35:12 - app - INFO - register_face:148 - [REGISTER] Result: Wajah berhasil didaftarkan
+2025-12-19 02:35:12 - app - INFO - register_face:149 - ============================================================
+2025-12-19 02:36:09 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:36:09 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:36:09 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:36:09 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:36:09 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 28165 bytes
+2025-12-19 02:36:09 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:36:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:36:10 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:36:10 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 2 registered faces
+2025-12-19 02:36:10 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7018
+2025-12-19 02:36:10 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.4466
+2025-12-19 02:36:10 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.4466)
+2025-12-19 02:36:10 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:36:10 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:36:48 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:36:48 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:36:48 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:36:48 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:36:48 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33227 bytes
+2025-12-19 02:36:48 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:36:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:36:49 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:36:49 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 2 registered faces
+2025-12-19 02:36:49 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3867
+2025-12-19 02:36:49 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6474
+2025-12-19 02:36:49 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3867)
+2025-12-19 02:36:49 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:36:49 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:39:06 - app - INFO - register_face:136 - ============================================================
+2025-12-19 02:39:06 - app - INFO - register_face:137 - [POST] /api/v1/face/register
+2025-12-19 02:39:06 - app - INFO - register_face:138 -   user_id: 10
+2025-12-19 02:39:06 - models.face_recognition_model - INFO - register_face:82 - [REGISTER] Starting face registration for user_id: 10
+2025-12-19 02:39:06 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 39793 bytes
+2025-12-19 02:39:06 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:39:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:39:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:39:07 - models.face_recognition_model - INFO - register_face:145 - [REGISTER] Success for user_id: 10
+2025-12-19 02:39:07 - app - INFO - register_face:148 - [REGISTER] Result: Wajah berhasil didaftarkan
+2025-12-19 02:39:07 - app - INFO - register_face:149 - ============================================================
+2025-12-19 02:39:32 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:39:32 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:39:32 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:39:32 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:39:32 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 38126 bytes
+2025-12-19 02:39:32 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:39:32 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:39:32 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:39:39 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:39:39 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:39:39 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:39:39 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:39:39 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 36342 bytes
+2025-12-19 02:39:39 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:39:40 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:39:40 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:39:45 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:39:45 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:39:45 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:39:45 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:39:45 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35867 bytes
+2025-12-19 02:39:45 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:39:45 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:39:45 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:39:51 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:39:51 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:39:51 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:39:51 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:39:51 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 37053 bytes
+2025-12-19 02:39:51 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:39:52 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:39:52 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:40:06 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:40:06 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:40:06 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:40:06 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:40:06 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34925 bytes
+2025-12-19 02:40:06 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:40:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:40:08 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:40:08 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:40:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3041
+2025-12-19 02:40:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6852
+2025-12-19 02:40:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5924
+2025-12-19 02:40:08 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3041)
+2025-12-19 02:40:08 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:40:08 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:40:20 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:40:20 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:40:20 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:40:20 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:40:20 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35171 bytes
+2025-12-19 02:40:20 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:40:21 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:40:21 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:40:21 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:40:21 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6536
+2025-12-19 02:40:21 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5822
+2025-12-19 02:40:21 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.3916
+2025-12-19 02:40:21 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.3916)
+2025-12-19 02:40:21 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:40:21 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:43:01 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:43:01 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:43:01 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:43:01 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:43:01 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35628 bytes
+2025-12-19 02:43:01 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:43:02 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:43:02 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:43:02 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:43:02 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3488
+2025-12-19 02:43:02 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6710
+2025-12-19 02:43:02 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6240
+2025-12-19 02:43:02 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3488)
+2025-12-19 02:43:02 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:43:02 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:44:38 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:44:38 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:44:38 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:44:38 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:44:38 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 30836 bytes
+2025-12-19 02:44:38 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:44:38 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:44:38 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:44:45 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:44:45 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:44:45 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:44:45 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:44:45 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33332 bytes
+2025-12-19 02:44:45 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:44:46 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:44:46 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:44:46 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:44:46 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6240
+2025-12-19 02:44:46 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5572
+2025-12-19 02:44:46 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.4547
+2025-12-19 02:44:46 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.4547)
+2025-12-19 02:44:46 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:44:46 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:48:33 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:48:33 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:48:33 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:48:33 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:48:33 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32629 bytes
+2025-12-19 02:48:33 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:48:33 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:48:33 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:48:40 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:48:40 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:48:40 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:48:40 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:48:40 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32831 bytes
+2025-12-19 02:48:40 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:48:41 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 02:48:41 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:48:53 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:48:53 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:48:53 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:48:53 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:48:53 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35383 bytes
+2025-12-19 02:48:53 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:48:54 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:48:55 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:48:55 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:48:55 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5795
+2025-12-19 02:48:55 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5572
+2025-12-19 02:48:55 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5488
+2025-12-19 02:48:55 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5488)
+2025-12-19 02:48:55 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:48:55 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:53:10 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:53:10 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:53:10 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:53:10 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:53:10 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35645 bytes
+2025-12-19 02:53:10 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:53:11 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:53:11 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:53:11 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:53:11 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5602
+2025-12-19 02:53:11 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5536
+2025-12-19 02:53:11 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5400
+2025-12-19 02:53:11 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5400)
+2025-12-19 02:53:11 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:53:11 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:53:21 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:53:21 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:53:21 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:53:21 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:53:21 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34725 bytes
+2025-12-19 02:53:21 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:53:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:53:22 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:53:22 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:53:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5567
+2025-12-19 02:53:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5465
+2025-12-19 02:53:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5576
+2025-12-19 02:53:22 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.5465)
+2025-12-19 02:53:22 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:53:22 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:53:30 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:53:30 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:53:30 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:53:30 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:53:30 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35125 bytes
+2025-12-19 02:53:30 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:53:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:53:31 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:53:31 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:53:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5889
+2025-12-19 02:53:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5640
+2025-12-19 02:53:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5513
+2025-12-19 02:53:31 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5513)
+2025-12-19 02:53:31 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:53:31 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:53:36 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:53:36 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:53:36 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:53:36 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:53:36 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32458 bytes
+2025-12-19 02:53:36 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:53:38 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:53:38 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:53:38 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:53:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6127
+2025-12-19 02:53:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5692
+2025-12-19 02:53:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5697
+2025-12-19 02:53:38 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.5692)
+2025-12-19 02:53:38 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:53:38 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 02:53:59 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 02:53:59 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 02:53:59 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 02:53:59 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 02:53:59 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 30966 bytes
+2025-12-19 02:53:59 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 02:54:00 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 02:54:00 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 02:54:00 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 02:54:00 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6512
+2025-12-19 02:54:00 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6348
+2025-12-19 02:54:00 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5679
+2025-12-19 02:54:00 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5679)
+2025-12-19 02:54:00 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 02:54:00 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:03:37 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:03:37 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:03:37 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:03:37 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:03:37 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35553 bytes
+2025-12-19 03:03:37 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:03:38 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:03:38 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:03:38 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:03:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5651
+2025-12-19 03:03:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5212
+2025-12-19 03:03:38 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5493
+2025-12-19 03:03:38 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.5212)
+2025-12-19 03:03:38 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:03:38 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:05:30 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:05:30 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:05:30 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:05:30 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:05:30 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33530 bytes
+2025-12-19 03:05:30 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:05:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:05:31 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:05:31 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:05:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3152
+2025-12-19 03:05:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6852
+2025-12-19 03:05:31 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5626
+2025-12-19 03:05:31 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3152)
+2025-12-19 03:05:31 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:05:31 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:05:48 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:05:48 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:05:48 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:05:48 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:05:48 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34406 bytes
+2025-12-19 03:05:48 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:05:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:05:49 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:05:49 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:05:49 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5774
+2025-12-19 03:05:49 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6119
+2025-12-19 03:05:49 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6140
+2025-12-19 03:05:49 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.5774)
+2025-12-19 03:05:49 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:05:49 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:06:16 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:06:16 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:06:16 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:06:16 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:06:16 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35863 bytes
+2025-12-19 03:06:16 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:06:16 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:06:16 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:06:25 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:06:25 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:06:25 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:06:25 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:06:25 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 37130 bytes
+2025-12-19 03:06:25 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:06:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:06:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:06:26 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:06:26 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5776
+2025-12-19 03:06:26 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5612
+2025-12-19 03:06:26 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5821
+2025-12-19 03:06:26 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.5612)
+2025-12-19 03:06:26 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:06:26 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:07:23 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:07:23 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:07:23 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:07:23 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:07:23 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 36117 bytes
+2025-12-19 03:07:23 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:07:24 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:07:24 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:07:24 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:07:24 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5571
+2025-12-19 03:07:24 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5371
+2025-12-19 03:07:24 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5088
+2025-12-19 03:07:24 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5088)
+2025-12-19 03:07:24 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:07:24 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:08:05 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:08:05 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:08:05 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:08:05 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:08:05 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 27744 bytes
+2025-12-19 03:08:05 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:08:06 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:08:06 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:08:13 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:08:13 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:08:13 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:08:13 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:08:13 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 28958 bytes
+2025-12-19 03:08:13 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:08:14 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:08:14 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:08:14 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:08:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7164
+2025-12-19 03:08:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.3115
+2025-12-19 03:08:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6365
+2025-12-19 03:08:14 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.3115)
+2025-12-19 03:08:14 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:08:14 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:08:38 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:08:38 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:08:38 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:08:38 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:08:38 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 30729 bytes
+2025-12-19 03:08:38 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:08:40 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:08:40 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:08:40 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:08:40 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7352
+2025-12-19 03:08:40 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.3014
+2025-12-19 03:08:40 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6467
+2025-12-19 03:08:40 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.3014)
+2025-12-19 03:08:40 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:08:40 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:10:07 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:10:07 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:10:07 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:10:07 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:10:07 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 31057 bytes
+2025-12-19 03:10:07 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:10:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:10:08 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:10:08 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:10:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7405
+2025-12-19 03:10:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.2888
+2025-12-19 03:10:08 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6491
+2025-12-19 03:10:08 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.2888)
+2025-12-19 03:10:08 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:10:08 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:12:03 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:12:03 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:12:03 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:12:03 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:12:03 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34247 bytes
+2025-12-19 03:12:03 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:12:03 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:12:03 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:12:08 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:12:08 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:12:08 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:12:08 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:12:08 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33293 bytes
+2025-12-19 03:12:08 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:12:08 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:12:08 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:12:15 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:12:15 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:12:15 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:12:15 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:12:15 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34312 bytes
+2025-12-19 03:12:15 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:12:15 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:12:15 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:12:24 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:12:24 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:12:24 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:12:24 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:12:24 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 37223 bytes
+2025-12-19 03:12:24 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:12:25 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:12:25 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:12:25 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:12:25 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5164
+2025-12-19 03:12:25 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5719
+2025-12-19 03:12:25 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5212
+2025-12-19 03:12:25 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.5164)
+2025-12-19 03:12:25 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:12:25 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:13:13 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:13:13 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:13:13 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:13:13 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:13:13 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 28770 bytes
+2025-12-19 03:13:13 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:13:13 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:13:13 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:13:19 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:13:19 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:13:19 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:13:19 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:13:19 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 28415 bytes
+2025-12-19 03:13:19 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:13:20 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:13:20 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:13:20 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:13:20 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7097
+2025-12-19 03:13:20 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.2373
+2025-12-19 03:13:20 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6691
+2025-12-19 03:13:20 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.2373)
+2025-12-19 03:13:20 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:13:20 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:13:46 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:13:46 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:13:46 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:13:46 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:13:46 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32943 bytes
+2025-12-19 03:13:46 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:13:47 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:13:47 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:13:47 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:13:47 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.7541
+2025-12-19 03:13:47 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.2568
+2025-12-19 03:13:47 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6645
+2025-12-19 03:13:47 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.2568)
+2025-12-19 03:13:47 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:13:47 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:19:05 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:19:05 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:19:05 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:19:05 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:19:05 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33157 bytes
+2025-12-19 03:19:05 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:19:06 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:19:06 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:19:06 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:19:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3015
+2025-12-19 03:19:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6908
+2025-12-19 03:19:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6152
+2025-12-19 03:19:06 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3015)
+2025-12-19 03:19:06 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:19:06 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:22:40 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:22:40 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:22:40 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:22:40 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:22:40 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 31909 bytes
+2025-12-19 03:22:40 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:22:41 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:22:41 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:22:48 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:22:48 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:22:48 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:22:48 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:22:48 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34835 bytes
+2025-12-19 03:22:48 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:22:48 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-19 03:22:48 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:23:00 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:23:00 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:23:00 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:23:00 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:23:00 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 37679 bytes
+2025-12-19 03:23:00 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:23:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:23:01 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:23:01 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:23:01 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6179
+2025-12-19 03:23:01 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5422
+2025-12-19 03:23:01 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5763
+2025-12-19 03:23:01 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 9 (distance: 0.5422)
+2025-12-19 03:23:01 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:23:01 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-19 03:24:17 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-19 03:24:17 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-19 03:24:17 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-19 03:24:17 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-19 03:24:17 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32750 bytes
+2025-12-19 03:24:17 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-19 03:24:18 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-19 03:24:18 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-19 03:24:18 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-19 03:24:18 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3004
+2025-12-19 03:24:18 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6900
+2025-12-19 03:24:18 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6340
+2025-12-19 03:24:18 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3004)
+2025-12-19 03:24:18 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-19 03:24:18 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:21:50 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:21:50 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:21:50 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:21:50 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:21:50 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:21:54 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-22 00:21:55 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-22 00:21:59 - db.connection - WARNING - get_connection:45 - Connection attempt 2 failed: (2003, "Can't connect to MySQL server on 'localhost' ([WinError 10061] No connection could be made because the target machine actively refused it)")
+2025-12-22 00:22:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 3/3)...
+2025-12-22 00:22:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:22:03 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:22:15 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:22:15 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:22:15 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:22:15 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:22:15 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32786 bytes
+2025-12-22 00:22:15 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:22:17 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:22:17 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:22:17 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:22:17 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2622
+2025-12-22 00:22:17 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7239
+2025-12-22 00:22:17 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6449
+2025-12-22 00:22:17 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2622)
+2025-12-22 00:22:17 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:22:17 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:23:56 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:23:56 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:23:56 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:23:56 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:23:56 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33587 bytes
+2025-12-22 00:23:56 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:23:57 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:23:57 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:23:57 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:23:57 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2402
+2025-12-22 00:23:57 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7093
+2025-12-22 00:23:57 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6318
+2025-12-22 00:23:57 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2402)
+2025-12-22 00:23:57 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:23:57 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:24:41 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:24:41 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:24:41 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:24:41 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:24:41 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 33036 bytes
+2025-12-22 00:24:41 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:24:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:24:43 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:24:43 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:24:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2911
+2025-12-22 00:24:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7023
+2025-12-22 00:24:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6596
+2025-12-22 00:24:43 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2911)
+2025-12-22 00:24:43 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:24:43 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:25:11 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:25:11 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:25:11 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:25:11 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:25:11 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34192 bytes
+2025-12-22 00:25:11 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:25:12 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:25:12 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:25:12 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:25:12 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2141
+2025-12-22 00:25:12 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7139
+2025-12-22 00:25:12 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6611
+2025-12-22 00:25:12 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2141)
+2025-12-22 00:25:12 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:25:12 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:25:36 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:25:36 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:25:36 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:25:36 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:25:36 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 31337 bytes
+2025-12-22 00:25:36 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:25:37 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:25:37 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:25:37 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:25:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.6085
+2025-12-22 00:25:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5779
+2025-12-22 00:25:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.5067
+2025-12-22 00:25:37 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.5067)
+2025-12-22 00:25:37 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:25:37 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:26:35 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:26:35 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:26:35 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:26:35 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:26:35 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34108 bytes
+2025-12-22 00:26:35 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:26:37 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:26:37 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:26:37 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:26:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2594
+2025-12-22 00:26:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6720
+2025-12-22 00:26:37 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6413
+2025-12-22 00:26:37 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2594)
+2025-12-22 00:26:37 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:26:37 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:28:13 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:28:13 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:28:13 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:28:13 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:28:13 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 35064 bytes
+2025-12-22 00:28:13 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:28:14 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:28:14 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:28:14 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:28:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2368
+2025-12-22 00:28:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7105
+2025-12-22 00:28:14 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6384
+2025-12-22 00:28:14 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2368)
+2025-12-22 00:28:14 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:28:14 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:31:04 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:31:04 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:31:04 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:31:04 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:31:04 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 32371 bytes
+2025-12-22 00:31:04 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:31:06 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:31:06 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:31:06 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:31:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2756
+2025-12-22 00:31:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.7050
+2025-12-22 00:31:06 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6764
+2025-12-22 00:31:06 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2756)
+2025-12-22 00:31:06 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:31:06 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:31:41 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 00:31:41 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 00:31:41 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 00:31:41 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 00:31:41 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 34992 bytes
+2025-12-22 00:31:41 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 00:31:43 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:31:43 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:31:43 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 00:31:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.5398
+2025-12-22 00:31:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.5495
+2025-12-22 00:31:43 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.4970
+2025-12-22 00:31:43 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 10 (distance: 0.4970)
+2025-12-22 00:31:43 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 00:31:43 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 00:40:13 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:40:13 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:40:13 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:40:45 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:40:45 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:40:45 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:40:45 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:40:45 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:40:45 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:40:45 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:40:45 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:40:45 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:40:45 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:40:57 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:40:57 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:40:57 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:40:57 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:40:57 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:40:57 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:40:57 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:40:57 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:40:57 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:40:57 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:41:08 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:41:08 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:41:08 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:41:08 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:41:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:41:08 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:41:08 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-01
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 00:41:08 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-01 to 2025-12-22
+2025-12-22 00:41:08 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-22 00:41:08 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
                     p.id,
                     p.name,
                     c...
-2025-12-12 02:02:59 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:03:00 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:03:02 - db.connection - INFO - fetch_df:65 - Query executed in 3.23s, rows: 3
-2025-12-12 02:03:02 - models.favorite_menu - INFO - analyze:123 - Query completed in 3.94s - Rows: 3
-2025-12-12 02:03:02 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
-2025-12-12 02:03:03 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 5.45s
-2025-12-12 02:03:03 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
-2025-12-12 02:03:03 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:208 - ============================================================
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
-2025-12-12 02:29:26 - db.connection - INFO - fetch_df:58 - Query: 
+2025-12-22 00:41:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:41:08 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:41:08 - db.connection - INFO - fetch_df:65 - Query executed in 0.11s, rows: 10
+2025-12-22 00:41:08 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.12s - Rows: 10
+2025-12-22 00:41:08 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
+2025-12-22 00:41:08 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.13s
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 00:41:08 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 00:41:31 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 00:41:31 - models.favorite_menu - INFO - analyze:121 - Executing query...
+2025-12-22 00:41:31 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
-                    o.order_number,
-                    p.id as product_id,...
-2025-12-12 02:29:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:29:26 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:29:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.14s, rows: 7
-2025-12-12 02:29:26 - db.connection - INFO - fetch_df:58 - Query: 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 00:41:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:41:31 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:41:31 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 10
+2025-12-22 00:41:31 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.04s - Rows: 10
+2025-12-22 00:41:31 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
+2025-12-22 00:41:31 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.05s
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 00:41:31 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 00:45:58 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:45:58 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:45:58 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:46:11 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:46:11 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:46:11 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:46:11 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:46:11 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:46:11 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:46:11 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:46:11 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:46:11 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:46:11 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:46:21 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:46:21 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:46:21 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:46:21 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:46:21 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:46:21 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:46:21 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:46:21 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:46:21 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:46:21 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:46:30 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:46:30 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:46:30 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:46:30 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:46:30 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:46:30 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:46:30 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:46:42 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 00:46:42 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 00:46:42 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 00:46:42 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 00:46:42 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 00:46:42 - models.favorite_menu - INFO - analyze:266 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 00:46:42 - models.favorite_menu - INFO - analyze:313 - Executing query...
+2025-12-22 00:46:42 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
-                    HOUR(o.created_at) as hour,
-                    COUNT(D...
-2025-12-12 02:29:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:29:26 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:29:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.11s, rows: 3
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
-2025-12-12 02:29:26 - app - INFO - get_purchase_pattern:244 - ============================================================
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:268 - ============================================================
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:270 -   product_id: None
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
-2025-12-12 02:41:11 - db.connection - INFO - fetch_df:58 - Query: 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 00:46:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:46:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:46:43 - db.connection - INFO - fetch_df:65 - Query executed in 0.17s, rows: 10
+2025-12-22 00:46:43 - models.favorite_menu - INFO - analyze:315 - Query completed in 0.17s - Rows: 10
+2025-12-22 00:46:43 - models.favorite_menu - INFO - analyze:373 - Generating recommendations...
+2025-12-22 00:46:43 - models.favorite_menu - ERROR - analyze:409 - Error in FavoriteMenuAnalyzer: 'float' object has no attribute 'round'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 377, in analyze
+    business_insights = FavoriteMenuAnalyzer._generate_insights(df_reset, period_days)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\models\favorite_menu.py", line 188, in _generate_insights
+    top_80_pct = (top_80_count / len(df_sorted) * 100).round(1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'round'
+2025-12-22 00:46:43 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=False
+2025-12-22 00:46:43 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 00:48:34 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 00:48:34 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 00:48:34 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 00:48:43 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 00:48:43 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 00:48:43 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 00:48:43 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 00:48:43 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:48:43 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:48:43 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 00:48:51 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 00:48:51 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:48:51 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:48:51 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 10
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.05s - Rows: 10
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.06s
+2025-12-22 00:48:51 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.12s
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 00:48:51 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 00:49:54 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 00:49:54 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 00:49:54 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 00:49:54 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 00:49:54 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 00:49:54 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
                     p.name,
                     p.unit,
                    ...
-2025-12-12 02:41:11 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:41:11 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:41:11 - db.connection - INFO - fetch_df:65 - Query executed in 0.21s, rows: 3
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=False
-2025-12-12 02:41:11 - app - INFO - get_sales_forecast:286 - ============================================================
-2025-12-12 02:52:41 - app - INFO - get_sales_forecast:268 - ============================================================
-2025-12-12 02:52:41 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
-2025-12-12 02:52:41 - app - INFO - get_sales_forecast:270 -   product_id: None
-2025-12-12 02:52:41 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
-2025-12-12 02:52:41 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
-2025-12-12 02:52:41 - db.connection - INFO - fetch_df:58 - Query: 
+2025-12-22 00:49:54 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:49:54 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:49:54 - db.connection - INFO - fetch_df:65 - Query executed in 0.15s, rows: 1039
+2025-12-22 00:49:55 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 00:49:55 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 00:50:40 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
                     p.name,
                     p.unit,
                    ...
-2025-12-12 02:52:41 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:52:41 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:52:42 - db.connection - INFO - fetch_df:65 - Query executed in 0.41s, rows: 1041
-2025-12-12 02:52:43 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
-2025-12-12 02:52:43 - app - INFO - get_sales_forecast:286 - ============================================================
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 02:54:05 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    p.id,
-                    p.name,
-                    c...
-2025-12-12 02:54:05 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:54:05 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:54:05 - db.connection - INFO - fetch_df:65 - Query executed in 0.20s, rows: 10
-2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.31s - Rows: 10
-2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
-2025-12-12 02:54:05 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.37s
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
-2025-12-12 02:54:05 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 02:54:18 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    p.id,
-                    p.name,
-                    c...
-2025-12-12 02:54:18 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:54:18 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:54:18 - db.connection - INFO - fetch_df:65 - Query executed in 0.15s, rows: 10
-2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.17s - Rows: 10
-2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.01s
-2025-12-12 02:54:18 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.21s
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
-2025-12-12 02:54:18 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:208 - ============================================================
-2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
-2025-12-12 02:54:45 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
-2025-12-12 02:54:46 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
-2025-12-12 02:54:46 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
-2025-12-12 02:54:46 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    o.order_number,
-                    p.id as product_id,...
-2025-12-12 02:54:46 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:54:46 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:54:47 - db.connection - INFO - fetch_df:65 - Query executed in 0.69s, rows: 208
-2025-12-12 02:54:49 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    HOUR(o.created_at) as hour,
-                    COUNT(D...
-2025-12-12 02:54:49 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:54:49 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:54:49 - db.connection - INFO - fetch_df:65 - Query executed in 0.65s, rows: 1
-2025-12-12 02:54:50 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
-2025-12-12 02:54:50 - app - INFO - get_purchase_pattern:244 - ============================================================
-2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:208 - ============================================================
-2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
-2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
-2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
-2025-12-12 02:57:20 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
-2025-12-12 02:57:20 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    o.order_number,
-                    p.id as product_id,...
-2025-12-12 02:57:20 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:57:20 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:57:20 - db.connection - INFO - fetch_df:65 - Query executed in 0.34s, rows: 208
-2025-12-12 02:57:21 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    HOUR(o.created_at) as hour,
-                    COUNT(D...
-2025-12-12 02:57:21 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 02:57:21 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 02:57:21 - db.connection - INFO - fetch_df:65 - Query executed in 0.39s, rows: 1
-2025-12-12 02:57:21 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
-2025-12-12 02:57:22 - app - INFO - get_purchase_pattern:244 - ============================================================
-2025-12-12 02:58:13 - app - INFO - shutdown_event:71 - ============================================================
-2025-12-12 02:58:13 - app - INFO - shutdown_event:72 - M-Coffee ML Microservice Shutting Down...
-2025-12-12 02:58:14 - app - INFO - shutdown_event:73 - ============================================================
-2025-12-12 13:40:24 - app - INFO - startup_event:50 - ============================================================
-2025-12-12 13:40:25 - app - INFO - startup_event:51 - M-Coffee ML Microservice Starting...
-2025-12-12 13:40:25 - app - INFO - startup_event:52 - Host: 0.0.0.0:5000
-2025-12-12 13:40:25 - app - INFO - startup_event:53 - ============================================================
-2025-12-12 13:40:25 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 13:40:26 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 13:40:26 - app - INFO - startup_event:63 - [OK] Database connection successful
-2025-12-12 13:48:30 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 13:48:30 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 13:48:30 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 13:48:30 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 13:48:31 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 13:48:31 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 13:48:31 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 13:48:31 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    p.id,
-                    p.name,
-                    c...
-2025-12-12 13:48:32 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 13:48:32 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 13:48:32 - db.connection - INFO - fetch_df:65 - Query executed in 0.68s, rows: 10
-2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.94s - Rows: 10
-2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.02s
-2025-12-12 13:48:32 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 1.54s
-2025-12-12 13:48:33 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
-2025-12-12 13:48:33 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:208 - ============================================================
-2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
-2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
-2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
-2025-12-12 13:49:23 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
-2025-12-12 13:49:24 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    o.order_number,
-                    p.id as product_id,...
-2025-12-12 13:49:24 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 13:49:24 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 13:49:24 - db.connection - INFO - fetch_df:65 - Query executed in 0.18s, rows: 208
-2025-12-12 13:49:25 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    HOUR(o.created_at) as hour,
-                    COUNT(D...
-2025-12-12 13:49:25 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 13:49:26 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 13:49:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.32s, rows: 1
-2025-12-12 13:49:26 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
-2025-12-12 13:49:26 - app - INFO - get_purchase_pattern:244 - ============================================================
-2025-12-12 22:33:21 - app - INFO - get_favorite_menu:165 - ============================================================
-2025-12-12 22:33:22 - app - INFO - get_favorite_menu:166 - [GET] /api/v1/favorite-menu
-2025-12-12 22:33:22 - app - INFO - get_favorite_menu:167 -   start_date: 2025-11-12
-2025-12-12 22:33:22 - app - INFO - get_favorite_menu:168 -   end_date: 2025-12-12
-2025-12-12 22:33:22 - app - INFO - get_favorite_menu:177 - [PROCESSING] Running FavoriteMenuAnalyzer...
-2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:77 - Starting favorite menu analysis: 2025-11-12 to 2025-12-12
-2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:121 - Executing query...
-2025-12-12 22:33:22 - db.connection - INFO - fetch_df:58 - Query: 
-                SELECT 
-                    p.id,
-                    p.name,
-                    c...
-2025-12-12 22:33:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 22:33:22 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 22:33:22 - db.connection - INFO - fetch_df:65 - Query executed in 0.49s, rows: 10
-2025-12-12 22:33:22 - models.favorite_menu - INFO - analyze:123 - Query completed in 0.59s - Rows: 10
-2025-12-12 22:33:23 - models.favorite_menu - INFO - analyze:178 - Data processing completed in 0.06s
-2025-12-12 22:33:23 - models.favorite_menu - INFO - analyze:181 - Total analysis time: 0.85s
-2025-12-12 22:33:23 - app - INFO - get_favorite_menu:183 - [SUCCESS] Response: success=True
-2025-12-12 22:33:23 - app - INFO - get_favorite_menu:184 - ============================================================
-2025-12-12 22:33:53 - app - INFO - get_sales_forecast:268 - ============================================================
-2025-12-12 22:33:53 - app - INFO - get_sales_forecast:269 - [GET] /api/v1/sales-forecast
-2025-12-12 22:33:53 - app - INFO - get_sales_forecast:270 -   product_id: None
-2025-12-12 22:33:53 - app - INFO - get_sales_forecast:271 -   forecast_days: 30
-2025-12-12 22:33:53 - app - INFO - get_sales_forecast:279 - [PROCESSING] Running SalesForecastAnalyzer...
-2025-12-12 22:33:53 - db.connection - INFO - fetch_df:58 - Query: 
+2025-12-22 00:50:40 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:50:40 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:50:40 - db.connection - INFO - fetch_df:65 - Query executed in 0.06s, rows: 1039
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 00:50:40 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 00:50:44 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
                     p.name,
                     p.unit,
                    ...
-2025-12-12 22:33:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 22:33:53 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 22:33:53 - db.connection - INFO - fetch_df:65 - Query executed in 0.36s, rows: 1041
-2025-12-12 22:33:56 - app - INFO - get_sales_forecast:285 - [SUCCESS] Response: success=True
-2025-12-12 22:33:56 - app - INFO - get_sales_forecast:286 - ============================================================
-2025-12-12 22:34:18 - app - INFO - get_purchase_pattern:208 - ============================================================
-2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:209 - [GET] /api/v1/purchase-pattern
-2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:210 -   start_date: 2025-11-12
-2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:211 -   end_date: 2025-12-12
-2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:237 - [PROCESSING] Running PurchasePatternAnalyzer...
-2025-12-12 22:34:19 - db.connection - INFO - fetch_df:58 - Query: 
+2025-12-22 00:50:44 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:50:44 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:50:44 - db.connection - INFO - fetch_df:65 - Query executed in 0.06s, rows: 1039
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 00:50:44 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 00:52:44 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
-                    o.order_number,
-                    p.id as product_id,...
-2025-12-12 22:34:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 22:34:19 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 22:34:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 208
-2025-12-12 22:34:19 - db.connection - INFO - fetch_df:58 - Query: 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-22 00:52:44 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:52:44 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:52:44 - db.connection - INFO - fetch_df:65 - Query executed in 0.07s, rows: 1039
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 00:52:44 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 00:55:07 - db.connection - INFO - fetch_df:58 - Query: 
                 SELECT 
-                    HOUR(o.created_at) as hour,
-                    COUNT(D...
-2025-12-12 22:34:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
-2025-12-12 22:34:19 - db.connection - INFO - get_connection:40 - Database connection established
-2025-12-12 22:34:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.18s, rows: 1
-2025-12-12 22:34:19 - app - INFO - get_purchase_pattern:243 - [SUCCESS] Response: success=True
-2025-12-12 22:34:20 - app - INFO - get_purchase_pattern:244 - ============================================================
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-22 00:55:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 00:55:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 00:55:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.06s, rows: 1039
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 00:55:07 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 01:00:51 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 01:00:51 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 01:00:51 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 01:00:51 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 01:00:51 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 01:00:51 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.name,
+                    p.unit,
+                   ...
+2025-12-22 01:00:51 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:00:51 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:00:51 - db.connection - INFO - fetch_df:65 - Query executed in 0.20s, rows: 1039
+2025-12-22 01:00:52 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 01:00:52 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 01:00:52 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 01:00:52 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 01:00:52 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 01:01:08 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 01:01:08 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 01:01:08 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 01:01:08 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 01:01:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:01:08 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:01:08 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 01:01:08 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 01:01:08 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 01:01:08 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 01:01:18 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 01:01:18 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 01:01:18 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 01:01:18 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 01:01:18 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:01:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:01:19 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 01:01:23 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 01:01:23 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 01:01:23 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 01:01:23 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 01:01:23 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 01:01:23 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 01:01:23 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 01:01:23 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:01:23 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:01:23 - db.connection - INFO - fetch_df:65 - Query executed in 0.07s, rows: 213
+2025-12-22 01:01:24 - models.sales_forecast - INFO - forecast:233 - Time series data points: 254
+2025-12-22 01:01:24 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 01:01:24 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 01:01:48 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (2, 2, 2)
+2025-12-22 01:01:48 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 01:01:48 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 01:01:48 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 01:02:28 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 01:02:28 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 01:02:28 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 01:02:28 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 01:02:28 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 01:02:28 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 01:02:28 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 01:02:28 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:02:28 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:02:28 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 213
+2025-12-22 01:02:28 - models.sales_forecast - INFO - forecast:233 - Time series data points: 254
+2025-12-22 01:02:28 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 01:02:28 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 01:02:52 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (2, 2, 2)
+2025-12-22 01:02:53 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 01:02:53 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 01:02:53 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 01:04:31 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 01:04:31 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 01:04:31 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 01:04:31 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 10
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.04s - Rows: 10
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.07s
+2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.12s
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 01:04:31 - app - INFO - get_favorite_menu:300 - ============================================================
