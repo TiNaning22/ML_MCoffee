@@ -4585,3 +4585,320 @@ AttributeError: 'float' object has no attribute 'round'
 2025-12-22 01:04:31 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.12s
 2025-12-22 01:04:31 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
 2025-12-22 01:04:31 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:04:33 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:04:33 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:04:33 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:04:33 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:04:33 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:04:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:04:34 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:11:20 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 22:11:20 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 22:11:20 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 22:26:47 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:26:47 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:26:47 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:26:47 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:26:48 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:26:49 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:26:50 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:31:49 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 22:31:49 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 22:31:49 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 22:31:49 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 22:31:50 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 24779 bytes
+2025-12-22 22:31:52 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 22:32:11 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:32:11 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:32:11 - db.connection - WARNING - get_connection:45 - Connection attempt 1 failed: (1054, "Unknown column 'face_encoding' in 'field list'")
+2025-12-22 22:32:13 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 2/3)...
+2025-12-22 22:32:13 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:32:13 - models.face_recognition_model - ERROR - authenticate_face:289 - [AUTH ERROR] generator didn't stop after throw()
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\db\connection.py", line 41, in get_connection
+    yield conn
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\face_recognition_model.py", line 223, in authenticate_face
+    cursor.execute(query)
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 558, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 822, in _read_query_result
+    result.read()
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 1200, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\connections.py", line 772, in _read_packet
+    packet.raise_for_error()
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\protocol.py", line 221, in raise_for_error
+    err.raise_mysql_exception(self._data)
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\site-packages\pymysql\err.py", line 143, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1054, "Unknown column 'face_encoding' in 'field list'")
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ACER\Documents\Semester 7\praktikum software project\ML_MCoffee\models\face_recognition_model.py", line 213, in authenticate_face
+    with DatabaseConnection.get_connection(use_dict_cursor=True) as conn:
+  File "C:\Users\ACER\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 190, in __exit__
+    raise RuntimeError("generator didn't stop after throw()")
+RuntimeError: generator didn't stop after throw()
+2025-12-22 22:32:16 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=False
+2025-12-22 22:32:16 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 22:33:51 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:33:51 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:33:51 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:33:51 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:33:51 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:33:51 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:33:51 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:33:51 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:33:51 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:33:52 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:33:56 - db.connection - INFO - fetch_df:65 - Query executed in 5.04s, rows: 10
+2025-12-22 22:33:57 - models.favorite_menu - INFO - analyze:316 - Query completed in 5.44s - Rows: 10
+2025-12-22 22:33:58 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:33:59 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 1.11s
+2025-12-22 22:34:00 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 8.69s
+2025-12-22 22:34:01 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:34:01 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:34:51 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:34:51 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:34:51 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:34:51 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:34:51 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:34:51 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:34:51 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:34:51 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:34:51 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:34:51 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:34:51 - db.connection - INFO - fetch_df:65 - Query executed in 0.44s, rows: 10
+2025-12-22 22:34:51 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.61s - Rows: 10
+2025-12-22 22:34:52 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:34:52 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.28s
+2025-12-22 22:34:52 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 1.21s
+2025-12-22 22:34:52 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:34:52 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:48:55 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:48:55 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:48:56 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:48:56 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:48:56 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:48:56 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:48:56 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:48:56 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:48:57 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:48:57 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:48:58 - db.connection - INFO - fetch_df:65 - Query executed in 1.73s, rows: 10
+2025-12-22 22:48:58 - models.favorite_menu - INFO - analyze:316 - Query completed in 2.19s - Rows: 10
+2025-12-22 22:48:58 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:48:59 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.67s
+2025-12-22 22:49:00 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 3.77s
+2025-12-22 22:49:00 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:49:00 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:51:00 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:51:00 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:51:00 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:51:01 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:51:01 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:51:01 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:51:02 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:51:02 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:51:02 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:51:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:51:04 - db.connection - INFO - fetch_df:65 - Query executed in 2.19s, rows: 10
+2025-12-22 22:51:05 - models.favorite_menu - INFO - analyze:316 - Query completed in 3.17s - Rows: 10
+2025-12-22 22:51:06 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:51:07 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 1.13s
+2025-12-22 22:51:07 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 5.87s
+2025-12-22 22:51:08 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:51:08 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:55:29 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:55:29 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:55:29 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:55:29 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:55:29 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:55:30 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:55:30 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:55:30 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:55:30 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:55:31 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:55:31 - db.connection - INFO - fetch_df:65 - Query executed in 1.01s, rows: 10
+2025-12-22 22:55:31 - models.favorite_menu - INFO - analyze:316 - Query completed in 1.37s - Rows: 10
+2025-12-22 22:55:31 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:55:33 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 1.34s
+2025-12-22 22:55:33 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 3.57s
+2025-12-22 22:55:33 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:55:34 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:56:59 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:56:59 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:56:59 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:56:59 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:56:59 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:56:59 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:57:00 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:57:00 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:57:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:57:02 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:57:02 - db.connection - INFO - fetch_df:65 - Query executed in 1.56s, rows: 10
+2025-12-22 22:57:02 - models.favorite_menu - INFO - analyze:316 - Query completed in 2.28s - Rows: 10
+2025-12-22 22:57:02 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:57:02 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.47s
+2025-12-22 22:57:03 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 3.41s
+2025-12-22 22:57:03 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:57:03 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:03:27 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 23:03:27 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 23:03:27 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 23:03:27 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 23:03:27 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 23:03:27 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 23:03:27 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 23:03:28 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 23:03:28 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:03:28 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:03:28 - db.connection - INFO - fetch_df:65 - Query executed in 0.83s, rows: 10
+2025-12-22 23:03:28 - models.favorite_menu - INFO - analyze:316 - Query completed in 1.22s - Rows: 10
+2025-12-22 23:03:29 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 23:03:29 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.17s
+2025-12-22 23:03:29 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 1.94s
+2025-12-22 23:03:30 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 23:03:30 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:09:33 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 23:09:33 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 23:09:33 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 23:09:33 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 23:09:33 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 23:09:33 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 23:09:33 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 23:09:33 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 23:09:34 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:09:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:09:37 - db.connection - INFO - fetch_df:65 - Query executed in 3.72s, rows: 10
+2025-12-22 23:09:38 - models.favorite_menu - INFO - analyze:316 - Query completed in 4.41s - Rows: 10
+2025-12-22 23:09:38 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 23:09:39 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 1.16s
+2025-12-22 23:09:40 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 6.55s
+2025-12-22 23:09:40 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 23:09:40 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:11:06 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 23:11:06 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 23:11:06 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 23:11:07 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 23:11:07 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 23:11:07 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 23:11:08 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 23:11:08 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 23:11:08 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:11:09 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:11:09 - db.connection - INFO - fetch_df:65 - Query executed in 0.75s, rows: 10
+2025-12-22 23:11:09 - models.favorite_menu - INFO - analyze:316 - Query completed in 1.30s - Rows: 10
+2025-12-22 23:11:09 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 23:11:10 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.63s
+2025-12-22 23:11:11 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 3.11s
+2025-12-22 23:11:11 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 23:11:11 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:14:54 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:14:54 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:14:54 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:14:54 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:14:54 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:14:54 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:14:54 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:14:54 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:14:55 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:14:55 - db.connection - INFO - fetch_df:65 - Query executed in 0.74s, rows: 210
+2025-12-22 23:14:55 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:14:56 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:14:56 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:15:54 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:15:57 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:15:58 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:15:58 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:15:58 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:16:09 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:16:09 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:16:09 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:16:09 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:16:09 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:16:10 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:16:10 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:16:10 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:16:10 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:16:11 - db.connection - INFO - fetch_df:65 - Query executed in 1.39s, rows: 210
+2025-12-22 23:16:11 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:16:11 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:16:11 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:17:09 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:17:17 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:17:19 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:17:19 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:17:19 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:17:31 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:17:31 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:17:31 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:17:31 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:17:31 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:17:32 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:17:32 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:17:32 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:17:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:17:33 - db.connection - INFO - fetch_df:65 - Query executed in 1.59s, rows: 210
+2025-12-22 23:17:34 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:17:34 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:17:34 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:18:31 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:18:39 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:18:42 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:402 - ============================================================
