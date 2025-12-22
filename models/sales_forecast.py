@@ -1,201 +1,29 @@
 import pandas as pd
 import numpy as np
 from statsmodels.tsa.arima.model import ARIMA
-from statsmodels.tsa.statespace.sarimax import SARIMAX
 from db.connection import DatabaseConnection
 from config import Config
 from datetime import datetime, timedelta
 import warnings
-import logging
 
 warnings.filterwarnings('ignore')
-logger = logging.getLogger(__name__)
 
 class SalesForecastAnalyzer:
-    
-    # Minimum data points required for reliable forecasting
-    MIN_DATA_POINTS = 14  # 2 weeks minimum
-    
     @staticmethod
-    def _select_best_arima_order(ts_data, max_p=3, max_d=2, max_q=3):
+    def forecast(product_id: int = None, forecast_days: int = 30, include_chart_data: bool = True):
         """
-        Automatically select best ARIMA order using AIC criterion
-        """
-        best_aic = float('inf')
-        best_order = (1, 1, 1)
-        
-        for p in range(max_p + 1):
-            for d in range(max_d + 1):
-                for q in range(max_q + 1):
-                    try:
-                        model = ARIMA(ts_data, order=(p, d, q))
-                        fitted = model.fit()
-                        if fitted.aic < best_aic:
-                            best_aic = fitted.aic
-                            best_order = (p, d, q)
-                    except:
-                        continue
-        
-        return best_order
-    
-    @staticmethod
-    def _calculate_forecast_accuracy(ts_data, fitted_model, test_size=7):
-        """
-        Calculate MAPE (Mean Absolute Percentage Error) for model validation
-        """
-        if len(ts_data) < test_size + 7:
-            return None
-        
-        train = ts_data[:-test_size]
-        test = ts_data[-test_size:]
-        
-        try:
-            # Refit on training data
-            model = ARIMA(train, order=fitted_model.model_orders['order'])
-            fit = model.fit()
-            
-            # Predict test period
-            pred = fit.forecast(steps=test_size)
-            
-            # Calculate MAPE
-            actual = test.values
-            predicted = pred.values
-            
-            # Avoid division by zero
-            mask = actual != 0
-            if mask.sum() == 0:
-                return None
-            
-            mape = np.mean(np.abs((actual[mask] - predicted[mask]) / actual[mask])) * 100
-            return round(float(mape), 2)
-        except:
-            return None
-    
-    @staticmethod
-    def _detect_seasonality(ts_data):
-        """
-        Detect weekly seasonality pattern
-        """
-        if len(ts_data) < 21:  # Need at least 3 weeks
-            return False, None
-        
-        # Calculate day-of-week average
-        df_temp = pd.DataFrame({
-            'value': ts_data.values,
-            'dow': ts_data.index.dayofweek
-        })
-        
-        dow_avg = df_temp.groupby('dow')['value'].mean()
-        
-        # Check if variance is significant
-        if dow_avg.std() / (dow_avg.mean() + 1e-6) > 0.3:  # CV > 30%
-            return True, dow_avg.to_dict()
-        
-        return False, None
-    
-    @staticmethod
-    def _generate_inventory_recommendations(forecast_data, historical_stats, product_unit):
-        """
-        Generate actionable inventory recommendations
-        """
-        recommendations = []
-        
-        # Calculate weekly forecast
-        weekly_forecast = sum([day['predicted_quantity'] for day in forecast_data[:7]])
-        weekly_avg_historical = historical_stats['mean_daily_sales'] * 7
-        
-        # Trend detection
-        if weekly_forecast > weekly_avg_historical * 1.2:
-            trend = "INCREASING"
-            recommendations.append({
-                "type": "STOCK_UP",
-                "priority": "HIGH",
-                "message": f"Prediksi menunjukkan peningkatan demand 20%+",
-                "action": f"Tambah stok minggu depan: {round(weekly_forecast)} {product_unit}",
-                "reasoning": "Antisipasi lonjakan penjualan"
-            })
-        elif weekly_forecast < weekly_avg_historical * 0.8:
-            trend = "DECREASING"
-            recommendations.append({
-                "type": "REDUCE_STOCK",
-                "priority": "MEDIUM",
-                "message": f"Prediksi menunjukkan penurunan demand 20%+",
-                "action": f"Kurangi stok minggu depan: {round(weekly_forecast)} {product_unit}",
-                "reasoning": "Hindari overstock dan waste"
-            })
-        else:
-            trend = "STABLE"
-            recommendations.append({
-                "type": "MAINTAIN",
-                "priority": "LOW",
-                "message": "Demand relatif stabil",
-                "action": f"Maintain stok: {round(weekly_avg_historical)} {product_unit}/minggu",
-                "reasoning": "Pola penjualan konsisten"
-            })
-        
-        # Peak day recommendation
-        forecast_df = pd.DataFrame(forecast_data)
-        forecast_df['date'] = pd.to_datetime(forecast_df['date'])
-        forecast_df['day_name'] = forecast_df['date'].dt.day_name()
-        
-        peak_day = forecast_df.loc[forecast_df['predicted_quantity'].idxmax()]
-        recommendations.append({
-            "type": "PEAK_PREPARATION",
-            "priority": "HIGH",
-            "message": f"Peak demand diprediksi: {peak_day['day_name']} ({peak_day['date']})",
-            "action": f"Siapkan {round(peak_day['predicted_quantity'])} {product_unit}",
-            "reasoning": "Pastikan stock cukup di hari tersibuk"
-        })
-        
-        return {
-            "trend": trend,
-            "recommendations": recommendations
-        }
-    
-    @staticmethod
-    def forecast(product_id: int = None, forecast_days: int = 30, use_seasonality: bool = True):
-        """
-        Prediksi penjualan menggunakan ARIMA/SARIMA Time Series
+        Prediksi penjualan menggunakan ARIMA Time Series
         
         Args: 
             product_id: ID produk (None untuk semua produk)
-            forecast_days: Jumlah hari prediksi (default 30, max 90)
-            use_seasonality: Gunakan SARIMA untuk seasonal pattern (default True)
+            forecast_days: Jumlah hari prediksi (default 30)
+            include_chart_data: Include formatted data untuk chart (default True)
         """
         try:
-            logger.info(f"Starting forecast for product_id={product_id}, days={forecast_days}")
-            
-            # Validate inputs
-            if forecast_days > 90:
-                return {
-                    "success": False,
-                    "message": "Forecast days maksimal 90 hari untuk akurasi optimal",
-                    "data": []
-                }
-            
-            # Query untuk mendapatkan data penjualan harian
-            if product_id:
-                query = f"""
+            # Query berbeda untuk semua produk vs produk spesifik
+            if product_id is None:
+                query = """
                     SELECT 
-                        p.id as product_id,
-                        p.name as product_name,
-                        p.unit,
-                        DATE(o.created_at) as date,
-                        SUM(oi.quantity) as total_quantity
-                    FROM orders o
-                    JOIN order_items oi ON o.id = oi.order_id
-                    JOIN products p ON oi.product_id = p.id
-                    WHERE o.status = 'completed' 
-                        AND p.id = {product_id}
-                    GROUP BY p.id, p.name, p.unit, DATE(o.created_at)
-                    ORDER BY DATE(o.created_at) ASC
-                """
-            else:
-                # Aggregate all products
-                query = f"""
-                    SELECT 
-                        'All Products' as product_name,
-                        'items' as unit,
                         DATE(o.created_at) as date,
                         SUM(oi.quantity) as total_quantity
                     FROM orders o
@@ -203,6 +31,23 @@ class SalesForecastAnalyzer:
                     JOIN products p ON oi.product_id = p.id
                     WHERE o.status = 'completed'
                     GROUP BY DATE(o.created_at)
+                    ORDER BY DATE(o.created_at) ASC
+                """
+                product_name = "Semua Produk"
+                product_unit = "Mixed"
+            else:
+                query = f"""
+                    SELECT 
+                        p.name,
+                        p.unit,
+                        DATE(o.created_at) as date,
+                        SUM(oi.quantity) as total_quantity
+                    FROM orders o
+                    JOIN order_items oi ON o.id = oi.order_id
+                    JOIN products p ON oi.product_id = p.id
+                    WHERE o.status = 'completed' 
+                      AND oi.product_id = {product_id}
+                    GROUP BY p.name, p.unit, DATE(o.created_at)
                     ORDER BY DATE(o.created_at) ASC
                 """
             
@@ -216,13 +61,12 @@ class SalesForecastAnalyzer:
                 }
             
             # Get product info
-            product_name = df['product_name'].iloc[0] if 'product_name' in df else df['name'].iloc[0]
-            product_unit = df['unit'].iloc[0]
+            if product_id is not None:
+                product_name = df['name'].iloc[0]
+                product_unit = df['unit'].iloc[0]
             
             # Prepare time series data
             df['date'] = pd.to_datetime(df['date'])
-            
-            # Aggregate by date to handle any duplicates
             df_grouped = df.groupby('date')['total_quantity'].sum().reset_index()
             ts_data = df_grouped.set_index('date')['total_quantity']
             
@@ -230,144 +74,307 @@ class SalesForecastAnalyzer:
             date_range = pd.date_range(start=ts_data.index.min(), end=ts_data.index.max(), freq='D')
             ts_data = ts_data.reindex(date_range, fill_value=0)
             
-            logger.info(f"Time series data points: {len(ts_data)}")
-            
-            # Check if we have enough data points
-            if len(ts_data) < SalesForecastAnalyzer.MIN_DATA_POINTS:
+            # Check minimum data points
+            if len(ts_data) < 7:
                 return {
                     "success": False,
-                    "message": f"Data tidak cukup untuk prediksi (minimal {SalesForecastAnalyzer.MIN_DATA_POINTS} hari, tersedia: {len(ts_data)} hari)",
-                    "suggestion": f"Butuh {SalesForecastAnalyzer.MIN_DATA_POINTS - len(ts_data)} hari data lagi",
+                    "message": f"Data tidak cukup untuk prediksi (minimal 7 hari, tersedia: {len(ts_data)} hari)",
                     "data": []
                 }
             
-            # Detect seasonality
-            has_seasonality, seasonal_pattern = SalesForecastAnalyzer._detect_seasonality(ts_data)
-            logger.info(f"Seasonality detected: {has_seasonality}")
+            # Fit ARIMA model
+            fitted_model = None
+            model_order = None
             
-            # Fit model
-            try:
-                if use_seasonality and has_seasonality and len(ts_data) >= 21:
-                    # Use SARIMA with weekly seasonality
-                    logger.info("Fitting SARIMA model...")
-                    model = SARIMAX(ts_data, 
-                                   order=(1, 1, 1), 
-                                   seasonal_order=(1, 1, 1, 7),
-                                   enforce_stationarity=False,
-                                   enforce_invertibility=False)
-                    fitted_model = model.fit(disp=False)
-                    model_type = "SARIMA"
-                else:
-                    # Use ARIMA with auto order selection
-                    logger.info("Fitting ARIMA model...")
-                    best_order = SalesForecastAnalyzer._select_best_arima_order(ts_data)
-                    logger.info(f"Best ARIMA order: {best_order}")
-                    
-                    model = ARIMA(ts_data, order=best_order)
+            for order in [(1, 1, 1), (1, 0, 1), (1, 0, 0), (0, 1, 1), (2, 1, 2)]:
+                try:
+                    model = ARIMA(ts_data, order=order)
                     fitted_model = model.fit()
-                    model_type = "ARIMA"
-                    
-            except Exception as e:
-                logger.warning(f"Advanced model failed, using simple ARIMA: {e}")
-                # Fallback to simple model
-                model = ARIMA(ts_data, order=(1, 1, 1))
-                fitted_model = model.fit()
-                model_type = "ARIMA (Fallback)"
+                    model_order = order
+                    break
+                except:
+                    continue
             
-            # Calculate accuracy
-            mape = SalesForecastAnalyzer._calculate_forecast_accuracy(ts_data, fitted_model)
+            if fitted_model is None:
+                return {
+                    "success": False,
+                    "message": "Gagal membuat model ARIMA",
+                    "data": []
+                }
             
             # Make forecast
             forecast_result = fitted_model.get_forecast(steps=forecast_days)
             forecast_df = forecast_result.summary_frame()
             
-            # Prepare result
-            result = []
+            # Prepare forecast data
+            forecast_data = []
             forecast_start = ts_data.index[-1] + timedelta(days=1)
             
             for i in range(forecast_days):
                 forecast_date = forecast_start + timedelta(days=i)
                 row = forecast_df.iloc[i]
                 
-                # Ensure non-negative predictions
-                predicted = max(0, float(row['mean']))
-                lower = max(0, float(row['mean_ci_lower']))
-                upper = max(0, float(row['mean_ci_upper']))
-                
-                result.append({
+                forecast_data.append({
                     "date": forecast_date.strftime('%Y-%m-%d'),
-                    "day_name": forecast_date.strftime('%A'),
-                    "predicted_quantity": round(predicted, 2),
-                    "confidence_interval_lower": round(lower, 2),
-                    "confidence_interval_upper": round(upper, 2),
-                    "confidence_width": round(upper - lower, 2)
+                    "predicted_quantity": round(max(0, float(row['mean'])), 2),
+                    "confidence_interval_lower": round(max(0, float(row['mean_ci_lower'])), 2),
+                    "confidence_interval_upper": round(float(row['mean_ci_upper']), 2)
                 })
+            
+            # Historical data (untuk chart)
+            historical_data = [
+                {
+                    "date": date.strftime('%Y-%m-%d'),
+                    "actual_quantity": round(float(quantity), 2)
+                }
+                for date, quantity in ts_data.items()
+            ]
             
             # Calculate historical statistics
             historical_stats = {
                 "mean_daily_sales": round(float(ts_data.mean()), 2),
-                "median_daily_sales": round(float(ts_data.median()), 2),
-                "std_daily_sales": round(float(ts_data.std()), 2),
                 "max_daily_sales": round(float(ts_data.max()), 2),
                 "min_daily_sales": round(float(ts_data.min()), 2),
+                "std_daily_sales": round(float(ts_data.std()), 2),
                 "total_days": len(ts_data),
-                "data_start_date": ts_data.index.min().strftime('%Y-%m-%d'),
-                "data_end_date": ts_data.index.max().strftime('%Y-%m-%d')
+                "total_sales": round(float(ts_data.sum()), 2)
             }
             
-            # Generate recommendations
-            inventory_rec = SalesForecastAnalyzer._generate_inventory_recommendations(
-                result, historical_stats, product_unit
-            )
-            
-            # Model quality assessment
-            quality = "EXCELLENT" if mape and mape < 10 else \
-                     "GOOD" if mape and mape < 20 else \
-                     "FAIR" if mape and mape < 30 else \
-                     "POOR" if mape else "UNKNOWN"
-            
+            # Base response
             response = {
                 "success": True,
                 "message": "Prediksi tren penjualan berhasil",
                 "product_info": {
                     "product_name": product_name,
                     "unit": product_unit,
-                    "product_id": int(product_id) if product_id else None
+                    "product_id": int(product_id) if product_id else "all"
                 },
-                "forecast_period": {
-                    "days": forecast_days,
-                    "start_date": result[0]['date'],
-                    "end_date": result[-1]['date']
-                },
+                "forecast_period": forecast_days,
                 "model_info": {
-                    "method": model_type,
+                    "method": "ARIMA",
+                    "order": list(model_order) if model_order else None,  # Convert tuple to list
                     "aic": round(float(fitted_model.aic), 2),
-                    "bic": round(float(fitted_model.bic), 2),
-                    "accuracy_mape": mape,
-                    "quality": quality,
-                    "has_seasonality": has_seasonality
+                    "bic": round(float(fitted_model.bic), 2)
                 },
                 "historical_stats": historical_stats,
-                "forecast_data": result,
-                "inventory_recommendations": inventory_rec
+                "data": forecast_data,  # Keep original 'data' key untuk backward compatibility
+                "historical_data": historical_data,
+                "forecast_data": forecast_data
             }
             
-            # Add seasonal pattern if detected
-            if has_seasonality and seasonal_pattern:
-                day_names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-                response["seasonal_pattern"] = {
-                    day_names[k]: round(v, 2) for k, v in seasonal_pattern.items()
+            # Add chart-ready data jika diminta
+            if include_chart_data:
+                # Gabungkan semua tanggal
+                all_dates = [item['date'] for item in historical_data] + [item['date'] for item in forecast_data]
+                
+                # Historical values (null untuk forecast period)
+                historical_values = [item['actual_quantity'] for item in historical_data] + [None] * forecast_days
+                
+                # Forecast values (null untuk historical period)
+                forecast_values = [None] * len(historical_data) + [item['predicted_quantity'] for item in forecast_data]
+                
+                # Confidence intervals (null untuk historical period)
+                confidence_upper = [None] * len(historical_data) + [item['confidence_interval_upper'] for item in forecast_data]
+                confidence_lower = [None] * len(historical_data) + [item['confidence_interval_lower'] for item in forecast_data]
+                
+                response["chart_data"] = {
+                    "labels": all_dates,
+                    "datasets": {
+                        "historical": historical_values,
+                        "forecast": forecast_values,
+                        "confidence_upper": confidence_upper,
+                        "confidence_lower": confidence_lower
+                    }
+                }
+                
+                # Summary untuk total prediksi
+                total_forecast = sum([item['predicted_quantity'] for item in forecast_data])
+                avg_forecast = total_forecast / forecast_days
+                
+                response["forecast_summary"] = {
+                    "total_predicted_sales": round(total_forecast, 2),
+                    "average_daily_forecast": round(avg_forecast, 2),
+                    "trend": "increasing" if forecast_data[-1]['predicted_quantity'] > forecast_data[0]['predicted_quantity'] else "decreasing"
+                }
+                
+                # ANALISIS PREDIKSI
+                # Hitung perubahan tren
+                first_week_avg = sum([item['predicted_quantity'] for item in forecast_data[:7]]) / 7
+                last_week_avg = sum([item['predicted_quantity'] for item in forecast_data[-7:]]) / 7
+                trend_change_pct = ((last_week_avg - first_week_avg) / first_week_avg * 100) if first_week_avg > 0 else 0
+                
+                # Bandingkan dengan historis
+                historical_avg = historical_stats['mean_daily_sales']
+                forecast_vs_historical_pct = ((avg_forecast - historical_avg) / historical_avg * 100) if historical_avg > 0 else 0
+                
+                # Identifikasi peak demand
+                peak_forecast = max(forecast_data, key=lambda x: x['predicted_quantity'])
+                low_forecast = min(forecast_data, key=lambda x: x['predicted_quantity'])
+                
+                # Volatilitas prediksi
+                forecast_values = [item['predicted_quantity'] for item in forecast_data]
+                forecast_std = round(float(np.std(forecast_values)), 2)
+                coefficient_of_variation = round((forecast_std / avg_forecast * 100) if avg_forecast > 0 else 0, 2)
+                
+                response["analysis"] = {
+                    "trend_analysis": {
+                        "direction": "positif" if trend_change_pct > 5 else "negatif" if trend_change_pct < -5 else "stabil",
+                        "change_percentage": round(trend_change_pct, 2),
+                        "first_week_average": round(first_week_avg, 2),
+                        "last_week_average": round(last_week_avg, 2),
+                        "interpretation": SalesForecastAnalyzer._get_trend_interpretation(trend_change_pct)
+                    },
+                    "forecast_comparison": {
+                        "average_forecast": round(avg_forecast, 2),
+                        "average_historical": round(historical_avg, 2),
+                        "difference": round(avg_forecast - historical_avg, 2),
+                        "difference_percentage": round(forecast_vs_historical_pct, 2),
+                        "interpretation": f"Prediksi {'lebih tinggi' if forecast_vs_historical_pct > 0 else 'lebih rendah'} {abs(round(forecast_vs_historical_pct, 1))}% dari rata-rata historis"
+                    },
+                    "peak_demand": {
+                        "date": peak_forecast['date'],
+                        "quantity": peak_forecast['predicted_quantity'],
+                        "interpretation": f"Puncak permintaan diprediksi pada {peak_forecast['date']}"
+                    },
+                    "low_demand": {
+                        "date": low_forecast['date'],
+                        "quantity": low_forecast['predicted_quantity'],
+                        "interpretation": f"Permintaan terendah diprediksi pada {low_forecast['date']}"
+                    },
+                    "volatility": {
+                        "standard_deviation": forecast_std,
+                        "coefficient_of_variation": coefficient_of_variation,
+                        "interpretation": SalesForecastAnalyzer._get_volatility_interpretation(coefficient_of_variation)
+                    }
+                }
+                
+                # REKOMENDASI STOK
+                # Safety stock calculation (Z-score 1.65 untuk 95% service level)
+                safety_stock = round(1.65 * forecast_std * np.sqrt(forecast_days), 2)
+                
+                # Reorder point
+                avg_lead_time_days = 3  # Bisa disesuaikan
+                reorder_point = round((avg_forecast * avg_lead_time_days) + safety_stock, 2)
+                
+                # Stok harian yang disarankan
+                daily_recommended = round(avg_forecast * 1.2, 2)  # +20% buffer
+                
+                # Stok untuk puncak permintaan
+                peak_stock = round(peak_forecast['predicted_quantity'] * 1.3, 2)  # +30% buffer untuk peak
+                
+                # Total stok yang dibutuhkan untuk periode forecast
+                total_stock_needed = round(total_forecast * 1.15, 2)  # +15% buffer
+                
+                # EOQ (Economic Order Quantity) - simplified
+                ordering_cost = 50000  # Bisa disesuaikan
+                holding_cost_per_unit = 1000  # Bisa disesuaikan
+                annual_demand = total_forecast * (365 / forecast_days)
+                eoq = round(np.sqrt((2 * annual_demand * ordering_cost) / holding_cost_per_unit), 2) if holding_cost_per_unit > 0 else 0
+                
+                response["stock_recommendations"] = {
+                    "daily_stock": {
+                        "minimum": round(avg_forecast, 2),
+                        "recommended": daily_recommended,
+                        "buffer_percentage": 20,
+                        "interpretation": f"Persediaan harian minimal {round(avg_forecast, 2)} {product_unit}, disarankan {daily_recommended} {product_unit} untuk mengantisipasi fluktuasi"
+                    },
+                    "peak_period_stock": {
+                        "date": peak_forecast['date'],
+                        "minimum": peak_forecast['predicted_quantity'],
+                        "recommended": peak_stock,
+                        "buffer_percentage": 30,
+                        "interpretation": f"Untuk puncak permintaan ({peak_forecast['date']}), siapkan minimal {peak_stock} {product_unit}"
+                    },
+                    "safety_stock": {
+                        "quantity": safety_stock,
+                        "service_level": "95%",
+                        "interpretation": f"Safety stock {safety_stock} {product_unit} untuk menjaga service level 95%"
+                    },
+                    "reorder_point": {
+                        "quantity": reorder_point,
+                        "lead_time_days": avg_lead_time_days,
+                        "interpretation": f"Lakukan pemesanan ulang saat stok mencapai {reorder_point} {product_unit}"
+                    },
+                    "total_period_stock": {
+                        "period_days": forecast_days,
+                        "minimum": round(total_forecast, 2),
+                        "recommended": total_stock_needed,
+                        "interpretation": f"Total stok untuk {forecast_days} hari ke depan: {total_stock_needed} {product_unit}"
+                    },
+                    "economic_order_quantity": {
+                        "quantity": eoq,
+                        "interpretation": f"Optimal order quantity: {eoq} {product_unit} per pemesanan untuk efisiensi biaya"
+                    },
+                    "risk_assessment": SalesForecastAnalyzer._get_risk_assessment(coefficient_of_variation, forecast_vs_historical_pct)
                 }
             
-            logger.info(f"Forecast completed successfully. Quality: {quality}")
             return response
             
         except Exception as e:
             import traceback
-            logger.error(f"Forecast error: {str(e)}", exc_info=True)
             return {
                 "success": False,
                 "message": f"Error: {str(e)}",
                 "debug": traceback.format_exc(),
                 "data": []
             }
+    
+    @staticmethod
+    def _get_trend_interpretation(trend_change_pct: float) -> str:
+        """Interpretasi perubahan tren"""
+        if trend_change_pct > 15:
+            return "Tren naik signifikan - Permintaan meningkat tajam, siapkan stok lebih banyak"
+        elif trend_change_pct > 5:
+            return "Tren naik moderat - Permintaan meningkat, tingkatkan stok secara bertahap"
+        elif trend_change_pct > -5:
+            return "Tren stabil - Permintaan relatif konstan, pertahankan stok normal"
+        elif trend_change_pct > -15:
+            return "Tren turun moderat - Permintaan menurun, kurangi stok untuk menghindari overstock"
+        else:
+            return "Tren turun signifikan - Permintaan menurun tajam, kurangi stok secara agresif"
+    
+    @staticmethod
+    def _get_volatility_interpretation(cv: float) -> str:
+        """Interpretasi volatilitas berdasarkan Coefficient of Variation"""
+        if cv < 15:
+            return "Volatilitas rendah - Permintaan stabil dan dapat diprediksi"
+        elif cv < 30:
+            return "Volatilitas sedang - Permintaan cukup stabil dengan fluktuasi normal"
+        elif cv < 50:
+            return "Volatilitas tinggi - Permintaan berfluktuasi, pertimbangkan safety stock lebih tinggi"
+        else:
+            return "Volatilitas sangat tinggi - Permintaan sangat tidak menentu, gunakan strategi stok fleksibel"
+    
+    @staticmethod
+    def _get_risk_assessment(cv: float, forecast_vs_historical: float) -> dict:
+        """Penilaian risiko inventory"""
+        risk_level = "rendah"
+        risk_factors = []
+        recommendations = []
+        
+        # Assess volatility risk
+        if cv > 30:
+            risk_level = "tinggi" if cv > 50 else "sedang"
+            risk_factors.append("Volatilitas permintaan tinggi")
+            recommendations.append("Tingkatkan safety stock hingga 25-30%")
+        
+        # Assess forecast deviation risk
+        if abs(forecast_vs_historical) > 20:
+            if risk_level == "rendah":
+                risk_level = "sedang"
+            risk_factors.append(f"Prediksi berbeda {abs(round(forecast_vs_historical, 1))}% dari historis")
+            
+            if forecast_vs_historical > 20:
+                recommendations.append("Antisipasi lonjakan permintaan dengan buffer stock ekstra")
+            else:
+                recommendations.append("Permintaan diprediksi turun, pertimbangkan promosi untuk menjaga penjualan")
+        
+        if not risk_factors:
+            risk_factors.append("Permintaan stabil dan dapat diprediksi")
+            recommendations.append("Pertahankan level stok normal dengan safety stock standar")
+        
+        return {
+            "level": risk_level,
+            "factors": risk_factors,
+            "recommendations": recommendations
+        }

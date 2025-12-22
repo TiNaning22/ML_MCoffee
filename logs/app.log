@@ -4936,3 +4936,194 @@ RuntimeError: generator didn't stop after throw()
 2025-12-22 23:23:44 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
 2025-12-22 23:23:44 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
 2025-12-22 23:23:45 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:24:27 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:25:00 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:25:03 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:25:05 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:25:07 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:25:09 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:25:11 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:25:13 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:25:14 - app - ERROR - get_sales_forecast:407 - [TIMEOUT] Forecast timeout
+2025-12-22 23:25:14 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:25:15 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:25:16 - db.connection - INFO - fetch_df:65 - Query executed in 3.22s, rows: 210
+2025-12-22 23:25:17 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:25:17 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:25:19 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:26:00 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:26:46 - app - ERROR - get_sales_forecast:407 - [TIMEOUT] Forecast timeout
+2025-12-22 23:27:07 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 23:27:13 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 23:27:18 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 23:27:28 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:27:33 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:28:49 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:28:51 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:29:01 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:29:02 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:32:32 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 23:32:34 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 23:32:35 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 23:32:35 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 23:32:36 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:32:40 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:32:41 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 23:32:41 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 23:32:43 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 23:32:46 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 23:34:41 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 23:34:41 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 23:34:42 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 23:34:42 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 23:34:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:34:45 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:34:45 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 23:34:46 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 23:34:46 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 23:34:46 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 23:34:47 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 23:34:47 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 23:34:48 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 23:34:48 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 23:34:48 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 23:34:48 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:34:49 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:34:55 - db.connection - INFO - fetch_df:65 - Query executed in 7.30s, rows: 10
+2025-12-22 23:34:56 - models.favorite_menu - INFO - analyze:316 - Query completed in 7.92s - Rows: 10
+2025-12-22 23:34:56 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 23:34:57 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.52s
+2025-12-22 23:34:57 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 9.28s
+2025-12-22 23:34:57 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 23:34:57 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:35:26 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:35:26 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:35:26 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:35:26 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:35:26 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:35:26 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:35:26 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:35:26 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:35:26 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:35:26 - db.connection - INFO - fetch_df:65 - Query executed in 0.40s, rows: 210
+2025-12-22 23:35:27 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:35:27 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:35:27 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:36:26 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:36:51 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:36:52 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:36:52 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:36:52 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:36:52 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 23:36:52 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 23:36:53 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 23:36:53 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 23:36:53 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 23:36:53 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 23:36:53 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:36:53 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:36:53 - db.connection - INFO - fetch_df:65 - Query executed in 0.38s, rows: 137
+2025-12-22 23:36:54 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 23:36:54 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:36:54 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:36:54 - db.connection - INFO - fetch_df:65 - Query executed in 0.33s, rows: 2
+2025-12-22 23:36:54 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 23:36:54 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 23:40:18 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:40:18 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:40:18 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:40:18 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:40:18 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:40:18 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:40:18 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:40:18 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:40:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:40:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.46s, rows: 210
+2025-12-22 23:40:19 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:40:19 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:40:19 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:41:18 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:41:50 - app - ERROR - get_sales_forecast:407 - [TIMEOUT] Forecast timeout
+2025-12-22 23:43:59 - models.sales_forecast - INFO - forecast:264 - Best ARIMA order: (0, 1, 3)
+2025-12-22 23:44:03 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
+2025-12-22 23:50:20 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 23:50:20 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 23:50:20 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 23:51:12 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 23:51:12 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 23:51:12 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 23:51:12 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 23:51:12 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:51:12 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:51:12 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 23:53:01 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 23:53:01 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 23:53:01 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 23:53:42 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 23:53:42 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 23:53:42 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 23:53:42 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 23:53:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:53:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:53:42 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 23:55:32 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:55:32 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:55:32 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:55:32 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:55:32 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:55:32 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        DATE(o.created_at) as date,
+                   ...
+2025-12-22 23:55:32 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:55:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:55:37 - db.connection - INFO - fetch_df:65 - Query executed in 4.51s, rows: 210
+2025-12-22 23:55:38 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:55:38 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:59:00 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:59:00 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:59:01 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:59:01 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:59:01 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:59:01 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        DATE(o.created_at) as date,
+                   ...
+2025-12-22 23:59:01 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:59:01 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:59:01 - db.connection - INFO - fetch_df:65 - Query executed in 0.32s, rows: 210
+2025-12-22 23:59:02 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:59:02 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-23 00:13:02 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-23 00:13:02 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-23 00:13:02 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-23 00:13:02 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-23 00:13:03 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-23 00:13:03 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        DATE(o.created_at) as date,
+                   ...
+2025-12-23 00:13:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-23 00:13:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-23 00:13:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 210
+2025-12-23 00:13:03 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-23 00:13:03 - app - INFO - get_sales_forecast:402 - ============================================================
