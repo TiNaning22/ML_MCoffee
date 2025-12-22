@@ -11,6 +11,12 @@ from schemas.response import FaceRegisterRequest, FaceAuthRequest, FaceDeleteReq
 from config import Config
 from utils.logger import setup_logger
 import logging
+from typing import List
+from pydantic import BaseModel
+
+class POSRecommendationRequest(BaseModel):
+    product_ids: List[int]
+    limit: int = 5
 
 setup_logger()
 logger = logging.getLogger(__name__)
@@ -373,6 +379,165 @@ async def get_purchase_pattern(
     except Exception as e:
         logger.error(f"[ERROR] {str(e)}", exc_info=True)
         return JSONResponse(status_code=500, content={"success": False, "message": f"Internal server error: {str(e)}"})
+
+        # ==================== MBA ENDPOINTS ====================
+
+@app.post("/api/v1/mba/recommendations")
+async def get_pos_recommendations(request: POSRecommendationRequest):
+    """
+    UNTUK POS: Real-time product recommendations
+    
+    Ketika kasir scan produk, endpoint ini akan memberikan rekomendasi
+    produk lain yang sering dibeli bersamaan
+    
+    Body (JSON):
+    {
+        "product_ids": [1, 5, 8],  // IDs produk yang sudah di-scan
+        "limit": 5                  // Optional, default 5
+    }
+    
+    Response:
+    {
+        "success": true,
+        "recommendations": [
+            {
+                "product_id": 12,
+                "product_name": "Cappuccino",
+                "confidence": 85.5,
+                "lift": 2.3,
+                "reason": "Sering dibeli dengan Espresso"
+            }
+        ]
+    }
+    """
+    logger.info("=" * 60)
+    logger.info(f"[POST] /api/v1/mba/recommendations")
+    logger.info(f"  product_ids: {request.product_ids}")
+    logger.info(f"  limit: {request.limit}")
+    
+    try:
+        result = await asyncio.wait_for(
+            asyncio.to_thread(
+                PurchasePatternAnalyzer.get_product_recommendations,
+                request.product_ids,
+                request.limit
+            ),
+            timeout=10.0  # Fast response untuk POS
+        )
+        
+        status_code = 200 if result.get('success') else 400
+        logger.info(f"[SUCCESS] Found {len(result.get('recommendations', []))} recommendations")
+        logger.info("=" * 60)
+        
+        return JSONResponse(status_code=status_code, content=result)
+        
+    except asyncio.TimeoutError:
+        logger.error("[TIMEOUT] Recommendation timeout")
+        return JSONResponse(
+            status_code=504,
+            content={
+                "success": False,
+                "recommendations": [],
+                "message": "Request timeout"
+            }
+        )
+    except Exception as e:
+        logger.error(f"[ERROR] {str(e)}", exc_info=True)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "recommendations": [],
+                "message": f"Internal server error: {str(e)}"
+            }
+        )
+
+
+@app.get("/api/v1/mba/dashboard")
+async def get_mba_dashboard(
+    start_date: str = Query(None, description="Format: YYYY-MM-DD"),
+    end_date: str = Query(None, description="Format: YYYY-MM-DD")
+):
+    """
+    UNTUK DASHBOARD: MBA Summary untuk manajer/owner
+    
+    Memberikan analisis komprehensif tentang pola pembelian:
+    - Bundling opportunities (untuk paket promo)
+    - Top product combinations
+    - Peak hours
+    - Business insights
+    
+    Query params:
+    - start_date: Optional (auto-detect jika kosong)
+    - end_date: Optional (auto-detect jika kosong)
+    
+    Response:
+    {
+        "success": true,
+        "data": {
+            "period": {...},
+            "statistics": {...},
+            "bundling_opportunities": [...],
+            "top_combinations": [...],
+            "peak_hours": [...],
+            "insights": [...]
+        }
+    }
+    """
+    logger.info("=" * 60)
+    logger.info(f"[GET] /api/v1/mba/dashboard")
+    logger.info(f"  start_date: {start_date or 'AUTO'}")
+    logger.info(f"  end_date: {end_date or 'AUTO'}")
+    
+    try:
+        result = await asyncio.wait_for(
+            asyncio.to_thread(
+                PurchasePatternAnalyzer.analyze_bundling_summary,
+                start_date,
+                end_date
+            ),
+            timeout=45.0
+        )
+        
+        status_code = 200 if result.get('success') else 400
+        logger.info(f"[SUCCESS] Response: success={result.get('success')}")
+        logger.info("=" * 60)
+        
+        return JSONResponse(status_code=status_code, content=result)
+        
+    except asyncio.TimeoutError:
+        logger.error("[TIMEOUT] Dashboard timeout")
+        return JSONResponse(
+            status_code=504,
+            content={
+                "success": False,
+                "message": "Analisis timeout - data terlalu besar",
+                "data": None
+            }
+        )
+    except Exception as e:
+        logger.error(f"[ERROR] {str(e)}", exc_info=True)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "message": f"Internal server error: {str(e)}",
+                "data": None
+            }
+        )
+
+
+# DEPRECATED: Endpoint lama untuk backward compatibility
+# @app.get("/api/v1/purchase-pattern")
+# async def get_purchase_pattern_deprecated(
+#     start_date: str = Query(None),
+#     end_date: str = Query(None)
+# ):
+#     """
+#     DEPRECATED: Gunakan /api/v1/mba/dashboard sebagai gantinya
+#     """
+#     logger.warning("[DEPRECATED] /api/v1/purchase-pattern called, redirecting to new endpoint")
+#     return await get_mba_dashboard(start_date, end_date)
 
 # ==================== ENDPOINT 3: SALES FORECAST ====================
 
