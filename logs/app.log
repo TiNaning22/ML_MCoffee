@@ -5127,3 +5127,6 @@ RuntimeError: generator didn't stop after throw()
 2025-12-23 00:13:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.25s, rows: 210
 2025-12-23 00:13:03 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
 2025-12-23 00:13:03 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-23 01:54:12 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-23 01:54:12 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-23 01:54:12 - app - INFO - shutdown_event:74 - ============================================================
