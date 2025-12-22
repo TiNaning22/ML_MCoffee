@@ -4902,3 +4902,37 @@ RuntimeError: generator didn't stop after throw()
 2025-12-22 23:18:42 - models.sales_forecast - INFO - forecast:362 - Forecast completed successfully. Quality: UNKNOWN
 2025-12-22 23:18:42 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
 2025-12-22 23:18:42 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:21:53 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:21:53 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:21:54 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:21:54 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:21:54 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:21:54 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:21:55 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:21:55 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:21:56 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:21:57 - db.connection - INFO - fetch_df:65 - Query executed in 2.22s, rows: 210
+2025-12-22 23:21:57 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:21:58 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:21:58 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
+2025-12-22 23:22:53 - app - ERROR - timeout_middleware:29 - Request timeout: http://localhost:5000/api/v1/sales-forecast?forecast_days=30
+2025-12-22 23:23:25 - app - ERROR - get_sales_forecast:407 - [TIMEOUT] Forecast timeout
+2025-12-22 23:23:27 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:23:27 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:23:29 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:23:29 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:23:30 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:23:32 - models.sales_forecast - INFO - forecast:166 - Starting forecast for product_id=None, days=30
+2025-12-22 23:23:34 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        'All Products' as product_name,
+               ...
+2025-12-22 23:23:36 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:23:37 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:23:38 - db.connection - INFO - fetch_df:65 - Query executed in 4.23s, rows: 210
+2025-12-22 23:23:44 - models.sales_forecast - INFO - forecast:233 - Time series data points: 261
+2025-12-22 23:23:44 - models.sales_forecast - INFO - forecast:246 - Seasonality detected: False
+2025-12-22 23:23:45 - models.sales_forecast - INFO - forecast:262 - Fitting ARIMA model...
