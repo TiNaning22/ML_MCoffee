@@ -5021,3 +5021,599 @@ TypeError: Object of type bool_ is not JSON serializable
 2025-12-22 01:45:01 - app - INFO - shutdown_event:72 - ============================================================
 2025-12-22 01:45:01 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
 2025-12-22 01:45:01 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 22:11:04 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:11:04 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:11:04 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:11:04 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:11:04 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:11:04 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:11:04 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:12:39 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 22:12:39 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 22:12:39 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 22:12:39 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 22:12:39 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 29655 bytes
+2025-12-22 22:12:39 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 22:12:40 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:12:40 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:12:41 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 22:12:41 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.2876
+2025-12-22 22:12:41 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6730
+2025-12-22 22:12:41 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6137
+2025-12-22 22:12:41 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.2876)
+2025-12-22 22:12:41 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 22:12:41 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 22:13:37 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 22:13:37 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 22:13:37 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 22:13:37 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 22:13:37 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 28311 bytes
+2025-12-22 22:13:37 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 22:13:39 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:13:39 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:13:39 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 22:13:39 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3232
+2025-12-22 22:13:39 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6732
+2025-12-22 22:13:39 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6403
+2025-12-22 22:13:39 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3232)
+2025-12-22 22:13:39 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 22:13:39 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 22:15:21 - app - INFO - authenticate_face:188 - ============================================================
+2025-12-22 22:15:21 - app - INFO - authenticate_face:189 - [POST] /api/v1/face/authenticate
+2025-12-22 22:15:21 - app - INFO - authenticate_face:190 -   tolerance: 0.6
+2025-12-22 22:15:21 - models.face_recognition_model - INFO - authenticate_face:178 - [AUTH] Starting face authentication
+2025-12-22 22:15:21 - models.face_recognition_model - INFO - decode_base64_image:38 - Decoded image size: 27632 bytes
+2025-12-22 22:15:21 - models.face_recognition_model - INFO - decode_base64_image:61 - Image decoded successfully: shape=(480, 640, 3)
+2025-12-22 22:15:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:15:22 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:15:22 - models.face_recognition_model - INFO - authenticate_face:234 - [AUTH] Comparing against 3 registered faces
+2025-12-22 22:15:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 1 (Admin): distance = 0.3304
+2025-12-22 22:15:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 9 (males): distance = 0.6561
+2025-12-22 22:15:22 - models.face_recognition_model - INFO - authenticate_face:248 - [AUTH] User 10 (rian): distance = 0.6148
+2025-12-22 22:15:22 - models.face_recognition_model - INFO - authenticate_face:261 - [AUTH] SUCCESS - Matched with user 1 (distance: 0.3304)
+2025-12-22 22:15:22 - app - INFO - authenticate_face:200 - [AUTH] Result: authenticated=True
+2025-12-22 22:15:22 - app - INFO - authenticate_face:201 - ============================================================
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:16:29 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 22:16:29 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:16:29 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:16:29 - db.connection - INFO - fetch_df:65 - Query executed in 0.22s, rows: 130
+2025-12-22 22:16:29 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:16:29 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:16:29 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:16:29 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:16:29 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:19:59 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:19:59 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:19:59 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:19:59 - db.connection - INFO - fetch_df:65 - Query executed in 0.06s, rows: 10
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.06s - Rows: 10
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.14s
+2025-12-22 22:19:59 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.21s
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:19:59 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:20:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 22:20:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:20:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:20:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 130
+2025-12-22 22:20:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:20:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:20:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:20:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:20:19 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:27:33 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:27:33 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:27:33 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:27:33 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:27:33 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:27:33 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 22:27:33 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:27:33 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:27:34 - db.connection - INFO - fetch_df:65 - Query executed in 0.11s, rows: 130
+2025-12-22 22:27:34 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:27:34 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:27:34 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:27:34 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 1
+2025-12-22 22:27:34 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:27:34 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:34:04 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 22:34:04 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 22:34:04 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 22:34:04 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 22:34:04 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 22:34:04 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 22:34:04 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 22:34:04 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 22:34:04 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:34:04 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:34:05 - db.connection - INFO - fetch_df:65 - Query executed in 0.09s, rows: 10
+2025-12-22 22:34:05 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.09s - Rows: 10
+2025-12-22 22:34:05 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 22:34:05 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.15s
+2025-12-22 22:34:05 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.25s
+2025-12-22 22:34:05 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 22:34:05 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:34:20 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 22:34:20 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:34:20 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:34:20 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 130
+2025-12-22 22:34:20 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:34:20 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:34:20 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:34:20 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:34:20 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:42:09 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 22:42:09 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 22:42:09 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 22:42:22 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:42:22 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:42:22 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:42:22 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:42:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:22 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:22 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:67 - Starting bundling analysis from 2025-11-22 to 2025-12-22
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+            SELECT 
+                o.order_number,
+                p.id as product_id,
+           ...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.10s, rows: 130
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:86 - Found 130 transaction records
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - _create_basket:304 - Created basket: 43 transactions x 10 products
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:105 - Statistics: {'total_transactions': 43, 'total_unique_products': 10, 'total_items_sold': 130, 'avg_items_per_transaction': 3.02, 'median_items_per_transaction': 3, 'min_items_per_transaction': 1, 'max_items_per_transaction': 5, 'most_popular_products': {'Madalyn Greenholt': 18, 'Brennan Schroeder': 17, 'Paula Kuhlman DVM': 16, 'Prof. Ricky Wuckert Sr.': 14, 'Dr. Julian Corwin': 14}}
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:114 - Found 127 frequent itemsets
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:137 - Generated 329 association rules
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:42:35 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:42:35 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:42:35 - models.purchase_pattern - INFO - analyze_bundling:157 - Analysis completed successfully. Returning top 10 recommendations
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:42:35 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:67 - Starting bundling analysis from 2025-11-22 to 2025-12-22
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+            SELECT 
+                o.order_number,
+                p.id as product_id,
+           ...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 130
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:86 - Found 130 transaction records
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - _create_basket:304 - Created basket: 43 transactions x 10 products
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:105 - Statistics: {'total_transactions': 43, 'total_unique_products': 10, 'total_items_sold': 130, 'avg_items_per_transaction': 3.02, 'median_items_per_transaction': 3, 'min_items_per_transaction': 1, 'max_items_per_transaction': 5, 'most_popular_products': {'Madalyn Greenholt': 18, 'Brennan Schroeder': 17, 'Paula Kuhlman DVM': 16, 'Prof. Ricky Wuckert Sr.': 14, 'Dr. Julian Corwin': 14}}
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:114 - Found 127 frequent itemsets
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:137 - Generated 329 association rules
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:43:07 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:43:07 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:43:07 - models.purchase_pattern - INFO - analyze_bundling:157 - Analysis completed successfully. Returning top 10 recommendations
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:43:07 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:67 - Starting bundling analysis from 2025-11-22 to 2025-12-22
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+            SELECT 
+                o.order_number,
+                p.id as product_id,
+           ...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.04s, rows: 130
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:86 - Found 130 transaction records
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - _create_basket:304 - Created basket: 43 transactions x 10 products
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:105 - Statistics: {'total_transactions': 43, 'total_unique_products': 10, 'total_items_sold': 130, 'avg_items_per_transaction': 3.02, 'median_items_per_transaction': 3, 'min_items_per_transaction': 1, 'max_items_per_transaction': 5, 'most_popular_products': {'Madalyn Greenholt': 18, 'Brennan Schroeder': 17, 'Paula Kuhlman DVM': 16, 'Prof. Ricky Wuckert Sr.': 14, 'Dr. Julian Corwin': 14}}
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:114 - Found 127 frequent itemsets
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:137 - Generated 329 association rules
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.02s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.01s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:03 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:03 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:45:03 - models.purchase_pattern - INFO - analyze_bundling:157 - Analysis completed successfully. Returning top 10 recommendations
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:45:03 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:45:03 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 22:45:03 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 22:45:03 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 22:45:16 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:45:16 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:45:16 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:45:16 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:45:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:16 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:16 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:45:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    o.order_number,
+                    p.id as product_id,...
+2025-12-22 22:45:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.05s, rows: 130
+2025-12-22 22:45:19 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    HOUR(o.created_at) as hour,
+                    COUNT(D...
+2025-12-22 22:45:19 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:45:19 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:45:19 - db.connection - INFO - fetch_df:65 - Query executed in 0.03s, rows: 1
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:359 - [SUCCESS] Response: success=True
+2025-12-22 22:45:19 - app - INFO - get_purchase_pattern:360 - ============================================================
+2025-12-22 22:55:05 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 22:55:05 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 22:55:05 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 22:55:16 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 22:55:16 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 22:55:16 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 22:55:16 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 22:55:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 22:55:17 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 22:55:17 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 22:55:39 - app - INFO - get_purchase_pattern:324 - ============================================================
+2025-12-22 22:55:39 - app - INFO - get_purchase_pattern:325 - [GET] /api/v1/purchase-pattern
+2025-12-22 22:55:39 - app - INFO - get_purchase_pattern:326 -   start_date: 2025-11-22
+2025-12-22 22:55:39 - app - INFO - get_purchase_pattern:327 -   end_date: 2025-12-22
+2025-12-22 22:55:39 - app - INFO - get_purchase_pattern:353 - [PROCESSING] Running PurchasePatternAnalyzer...
+2025-12-22 22:55:39 - app - ERROR - get_purchase_pattern:374 - [ERROR] type object 'PurchasePatternAnalyzer' has no attribute 'analyze_bundling'
+Traceback (most recent call last):
+  File "D:\tugas\SMT 7\SOFTPRO\ML_MCoffee\app.py", line 355, in get_purchase_pattern
+    asyncio.to_thread(PurchasePatternAnalyzer.analyze_bundling, start_date, end_date),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'PurchasePatternAnalyzer' has no attribute 'analyze_bundling'
+2025-12-22 23:00:07 - app - INFO - shutdown_event:72 - ============================================================
+2025-12-22 23:00:07 - app - INFO - shutdown_event:73 - M-Coffee ML Microservice Shutting Down...
+2025-12-22 23:00:07 - app - INFO - shutdown_event:74 - ============================================================
+2025-12-22 23:00:22 - app - INFO - startup_event:51 - ============================================================
+2025-12-22 23:00:22 - app - INFO - startup_event:52 - M-Coffee ML Microservice Starting...
+2025-12-22 23:00:22 - app - INFO - startup_event:53 - Host: 0.0.0.0:5000
+2025-12-22 23:00:22 - app - INFO - startup_event:54 - ============================================================
+2025-12-22 23:00:22 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:00:22 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:00:22 - app - INFO - startup_event:64 - [OK] Database connection successful
+2025-12-22 23:12:16 - app - INFO - get_favorite_menu:281 - ============================================================
+2025-12-22 23:12:16 - app - INFO - get_favorite_menu:282 - [GET] /api/v1/favorite-menu
+2025-12-22 23:12:16 - app - INFO - get_favorite_menu:283 -   start_date: 2025-11-22
+2025-12-22 23:12:16 - app - INFO - get_favorite_menu:284 -   end_date: 2025-12-22
+2025-12-22 23:12:16 - app - INFO - get_favorite_menu:293 - [PROCESSING] Running FavoriteMenuAnalyzer...
+2025-12-22 23:12:16 - models.favorite_menu - INFO - analyze:267 - Starting favorite menu analysis: 2025-11-22 to 2025-12-22
+2025-12-22 23:12:16 - models.favorite_menu - INFO - analyze:314 - Executing query...
+2025-12-22 23:12:16 - db.connection - INFO - fetch_df:58 - Query: 
+                SELECT 
+                    p.id,
+                    p.name,
+                    c...
+2025-12-22 23:12:16 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:12:16 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:12:17 - db.connection - INFO - fetch_df:65 - Query executed in 0.57s, rows: 10
+2025-12-22 23:12:17 - models.favorite_menu - INFO - analyze:316 - Query completed in 0.58s - Rows: 10
+2025-12-22 23:12:17 - models.favorite_menu - INFO - analyze:374 - Generating recommendations...
+2025-12-22 23:12:17 - models.favorite_menu - INFO - analyze:380 - Data processing completed in 0.31s
+2025-12-22 23:12:17 - models.favorite_menu - INFO - analyze:383 - Total analysis time: 0.93s
+2025-12-22 23:12:17 - app - INFO - get_favorite_menu:299 - [SUCCESS] Response: success=True
+2025-12-22 23:12:17 - app - INFO - get_favorite_menu:300 - ============================================================
+2025-12-22 23:12:27 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:12:27 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:12:27 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:12:27 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:12:27 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:12:27 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        DATE(o.created_at) as date,
+                   ...
+2025-12-22 23:12:27 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:12:27 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:12:27 - db.connection - INFO - fetch_df:65 - Query executed in 0.06s, rows: 213
+2025-12-22 23:12:29 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:12:29 - app - INFO - get_sales_forecast:402 - ============================================================
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:384 - ============================================================
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:385 - [GET] /api/v1/sales-forecast
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:386 -   product_id: None
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:387 -   forecast_days: 30
+2025-12-22 23:18:42 - app - INFO - get_sales_forecast:395 - [PROCESSING] Running SalesForecastAnalyzer...
+2025-12-22 23:18:42 - db.connection - INFO - fetch_df:58 - Query: 
+                    SELECT 
+                        DATE(o.created_at) as date,
+                   ...
+2025-12-22 23:18:42 - db.connection - INFO - get_connection:22 - Attempting database connection (attempt 1/3)...
+2025-12-22 23:18:42 - db.connection - INFO - get_connection:40 - Database connection established
+2025-12-22 23:18:42 - db.connection - INFO - fetch_df:65 - Query executed in 0.32s, rows: 213
+2025-12-22 23:18:43 - app - INFO - get_sales_forecast:401 - [SUCCESS] Response: success=True
+2025-12-22 23:18:43 - app - INFO - get_sales_forecast:402 - ============================================================
