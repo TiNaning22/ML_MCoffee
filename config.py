@@ -36,9 +36,10 @@ class Config:
     FAVORITE_MENU_LIMIT = 10
     
     # Market Basket Analysis Settings
-    MIN_SUPPORT = float(os.getenv("MIN_SUPPORT", 0.01))  # 1%
-    MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE", 0.3))  # 30%
-    MIN_LIFT = float(os.getenv("MIN_LIFT", 1.0))
+    MIN_SUPPORT = float(os.getenv("MIN_SUPPORT", 0.03))  # 1%
+    MIN_CONFIDENCE = float(os.getenv("MIN_CONFIDENCE", 0.5))  # 30%
+    MIN_LIFT = float(os.getenv("MIN_LIFT", 1.5))
+    MIN_FREQUENCY = int(os.getenv("MIN_FREQUENCY", 5))
     MAX_BASKET_RULES = int(os.getenv("MAX_BASKET_RULES", 20))
     
     # Sales Forecast Settings

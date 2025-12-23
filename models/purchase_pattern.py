@@ -12,23 +12,11 @@ class PurchasePatternAnalyzer:
         """
         UNTUK POS: Dapatkan rekomendasi produk real-time berdasarkan produk yang sudah di-scan
         
-        Args:
-            product_ids: List of product IDs yang sudah ada di keranjang
-            limit: Jumlah maksimal rekomendasi (default: 5)
-            
-        Returns:
-            {
-                "success": True/False,
-                "recommendations": [
-                    {
-                        "product_id": 123,
-                        "product_name": "Cappuccino",
-                        "confidence": 0.85,
-                        "lift": 2.3,
-                        "reason": "Sering dibeli bersamaan dengan Espresso"
-                    }
-                ]
-            }
+        PERBAIKAN:
+        1. Min support lebih tinggi (2% bukan 1%)
+        2. Min confidence lebih ketat (50% bukan 30%)
+        3. Filter minimum transaksi
+        4. Validasi kualitas rules
         """
         try:
             if not product_ids or len(product_ids) == 0:
@@ -38,7 +26,7 @@ class PurchasePatternAnalyzer:
                     "message": "Belum ada produk di keranjang"
                 }
             
-            # Ambil nama produk yang ada di keranjang
+            # ✅ Ambil nama produk yang ada di keranjang
             product_ids_str = ','.join(map(str, product_ids))
             query_products = f"""
                 SELECT id, name 
@@ -55,7 +43,7 @@ class PurchasePatternAnalyzer:
                     "message": "Produk tidak ditemukan"
                 }
             
-            # Ambil data transaksi 30 hari terakhir untuk analisis cepat
+            # ✅ PERBAIKAN: Gunakan data 60 hari (lebih banyak data = pattern lebih reliable)
             query = """
                 SELECT 
                     o.order_number,
@@ -65,7 +53,7 @@ class PurchasePatternAnalyzer:
                 JOIN order_items oi ON o.id = oi.order_id
                 JOIN products p ON oi.product_id = p.id
                 WHERE o.status = 'completed' 
-                    AND o.created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+                    AND o.created_at >= DATE_SUB(NOW(), INTERVAL 60 DAY)
                 ORDER BY o.order_number
             """
             
@@ -78,94 +66,135 @@ class PurchasePatternAnalyzer:
                     "message": "Data transaksi tidak cukup untuk rekomendasi"
                 }
             
-            # Buat basket
+            # ✅ Hitung total transaksi
+            total_transactions = df['order_number'].nunique()
+            
+            # ✅ PERBAIKAN: Minimum 50 transaksi untuk analisis reliable
+            if total_transactions < 50:
+                return {
+                    "success": True,
+                    "recommendations": [],
+                    "message": f"Data transaksi terlalu sedikit ({total_transactions} transaksi). Minimal 50 transaksi diperlukan."
+                }
+            
+            # ✅ Buat basket
             df_unique = df.drop_duplicates(subset=['order_number', 'product_name'])
             basket = pd.crosstab(df_unique['order_number'], df_unique['product_name'])
             basket = basket.astype(bool).astype(int)
             
-            # Cek apakah produk yang dicari ada di basket
+            # ✅ Cek apakah produk yang dicari ada di basket
             missing_products = [p for p in product_names if p not in basket.columns]
             if missing_products:
                 return {
                     "success": True,
                     "recommendations": [],
-                    "message": f"Produk {', '.join(missing_products)} belum memiliki data histori pembelian"
+                    "message": f"Produk {', '.join(missing_products)} belum memiliki histori pembelian yang cukup"
                 }
             
-            # Apply Apriori dengan min_support lebih rendah untuk real-time
+            # ✅ PERBAIKAN: Min support lebih tinggi
+            # Support 0.02 = minimal 2% dari total transaksi
+            # Contoh: Jika ada 100 transaksi, kombinasi harus muncul minimal 2x
+            min_support = max(0.02, 3 / total_transactions)  # Minimal 3 transaksi ATAU 2%
+            
             frequent_itemsets = apriori(
                 basket, 
-                min_support=0.01,  # Lebih rendah untuk mendapat lebih banyak kombinasi
+                min_support=min_support,
                 use_colnames=True,
-                max_len=2  # Hanya ambil pair (A -> B)
+                max_len=2  # Hanya pair (A -> B)
             )
             
             if len(frequent_itemsets) == 0:
                 return {
                     "success": True,
                     "recommendations": [],
-                    "message": "Tidak ada pola pembelian yang ditemukan"
+                    "message": "Tidak ada pola pembelian yang signifikan ditemukan"
                 }
             
-            # Generate rules
+            # ✅ PERBAIKAN: Min confidence lebih ketat (50% bukan 30%)
             rules = association_rules(
                 frequent_itemsets, 
                 metric="confidence", 
-                min_threshold=0.3
+                min_threshold=0.5  # 50% confidence
             )
             
             if len(rules) == 0:
                 return {
                     "success": True,
                     "recommendations": [],
-                    "message": "Tidak ada asosiasi yang kuat ditemukan"
+                    "message": "Tidak ada asosiasi yang kuat ditemukan (confidence < 50%)"
                 }
             
-            # Filter rules: antecedent harus salah satu produk di keranjang
+            # ✅ PERBAIKAN: Filter rules dengan lift > 1.2 (asosiasi meaningful)
+            rules = rules[rules['lift'] > 1.2]
+            
+            if len(rules) == 0:
+                return {
+                    "success": True,
+                    "recommendations": [],
+                    "message": "Tidak ada asosiasi yang bermakna (lift < 1.2)"
+                }
+            
+            # ✅ Filter rules: antecedent harus salah satu produk di keranjang
             recommendations = []
             seen_products = set()
             
-            for _, row in rules.iterrows():
-                # Konversi frozenset ke list
+            # Sort by confidence DESC, then lift DESC
+            rules_sorted = rules.sort_values(['confidence', 'lift'], ascending=False)
+            
+            for _, row in rules_sorted.iterrows():
                 antecedents = list(row['antecedents'])
                 consequents = list(row['consequents'])
                 
-                # Skip jika consequent > 1 item (kita hanya mau rekomendasi 1 produk)
+                # Skip jika consequent > 1 item
                 if len(consequents) != 1:
                     continue
                 
-                # Cek apakah antecedent match dengan produk di keranjang
-                if any(ant in product_names for ant in antecedents):
-                    recommended_product = consequents[0]
-                    
-                    # Skip jika produk sudah di keranjang atau sudah direkomendasi
-                    if recommended_product in product_names or recommended_product in seen_products:
-                        continue
-                    
-                    # Ambil product_id dari nama
-                    product_info = df[df['product_name'] == recommended_product].iloc[0]
-                    
-                    recommendations.append({
-                        "product_id": int(product_info['product_id']),
-                        "product_name": recommended_product,
-                        "confidence": round(float(row['confidence']) * 100, 1),  # Dalam persen
-                        "lift": round(float(row['lift']), 2),
-                        "support": round(float(row['support']) * 100, 2),
-                        "reason": f"Sering dibeli dengan {', '.join(antecedents)}"
-                    })
-                    
-                    seen_products.add(recommended_product)
-                    
-                    if len(recommendations) >= limit:
-                        break
-            
-            # Sort by confidence
-            recommendations.sort(key=lambda x: x['confidence'], reverse=True)
+                # ✅ PERBAIKAN: Cek apakah SEMUA antecedent ada di keranjang
+                # Ini memastikan rekomendasi benar-benar berdasarkan produk yang ada
+                if not all(ant in product_names for ant in antecedents):
+                    continue
+                
+                recommended_product = consequents[0]
+                
+                # Skip jika produk sudah di keranjang atau sudah direkomendasi
+                if recommended_product in product_names or recommended_product in seen_products:
+                    continue
+                
+                # ✅ Hitung frekuensi aktual (jumlah transaksi yang contain rule ini)
+                frequency = int(row['support'] * total_transactions)
+                
+                # ✅ PERBAIKAN: Minimal muncul 3x untuk dianggap valid
+                if frequency < 3:
+                    continue
+                
+                # Ambil product_id dari nama
+                product_info = df[df['product_name'] == recommended_product].iloc[0]
+                
+                recommendations.append({
+                    "product_id": int(product_info['product_id']),
+                    "product_name": recommended_product,
+                    "confidence": round(float(row['confidence']) * 100, 1),
+                    "lift": round(float(row['lift']), 2),
+                    "support": round(float(row['support']) * 100, 2),
+                    "frequency": frequency,  # ✅ Tambahkan frequency
+                    "reason": f"Dibeli {frequency}x bersamaan dengan {', '.join(antecedents)}"
+                })
+                
+                seen_products.add(recommended_product)
+                
+                if len(recommendations) >= limit:
+                    break
             
             return {
                 "success": True,
                 "recommendations": recommendations[:limit],
-                "message": f"Ditemukan {len(recommendations)} rekomendasi produk"
+                "message": f"Ditemukan {len(recommendations)} rekomendasi produk (dari {total_transactions} transaksi)",
+                "meta": {
+                    "total_transactions": total_transactions,
+                    "min_support_used": round(min_support * 100, 2),
+                    "min_confidence": 50.0,
+                    "min_lift": 1.2
+                }
             }
             
         except Exception as e:
@@ -179,11 +208,10 @@ class PurchasePatternAnalyzer:
     def analyze_bundling_summary(start_date: str = None, end_date: str = None):
         """
         UNTUK DASHBOARD: Summary MBA untuk manajer/owner
-        
-        Returns data yang lebih komprehensif untuk analisis bisnis
+        PERBAIKAN: Threshold lebih ketat
         """
         try:
-            # Auto-detect date range jika tidak diberikan
+            # Auto-detect date range
             if not start_date or not end_date:
                 date_query = """
                     SELECT 
@@ -229,15 +257,34 @@ class PurchasePatternAnalyzer:
             total_transactions = df['order_number'].nunique()
             total_products_sold = df['quantity'].sum()
             
+            # ✅ PERBAIKAN: Minimum transaksi untuk analisis
+            if total_transactions < 50:
+                return {
+                    "success": True,
+                    "message": f"Data transaksi terlalu sedikit ({total_transactions}). Minimal 50 transaksi diperlukan.",
+                    "data": {
+                        "period": {"start": start_date, "end": end_date},
+                        "statistics": {
+                            "total_transactions": int(total_transactions),
+                            "total_products_sold": int(total_products_sold),
+                            "warning": "Data tidak cukup untuk analisis MBA"
+                        },
+                        "bundling_opportunities": [],
+                        "top_combinations": []
+                    }
+                }
+            
             # Buat basket
             df_unique = df.drop_duplicates(subset=['order_number', 'product_name'])
             basket = pd.crosstab(df_unique['order_number'], df_unique['product_name'])
             basket = basket.astype(bool).astype(int)
             
-            # Apply Apriori
+            # ✅ PERBAIKAN: Support adaptif
+            min_support = max(0.03, 5 / total_transactions)  # 3% atau minimal 5 transaksi
+            
             frequent_itemsets = apriori(
                 basket, 
-                min_support=Config.MIN_SUPPORT, 
+                min_support=min_support,
                 use_colnames=True
             )
             
@@ -252,34 +299,33 @@ class PurchasePatternAnalyzer:
                             "total_products_sold": int(total_products_sold)
                         },
                         "bundling_opportunities": [],
-                        "top_combinations": [],
-                        "peak_hours": PurchasePatternAnalyzer._get_peak_hours(start_date, end_date)
+                        "top_combinations": []
                     }
                 }
             
-            # Generate rules
+            # ✅ PERBAIKAN: Confidence minimal 40%, lift minimal 1.5
             rules = association_rules(
                 frequent_itemsets, 
                 metric="lift", 
-                min_threshold=1.0
+                min_threshold=1.5
             )
             
+            # Filter confidence
+            rules = rules[rules['confidence'] >= 0.4]
+            
             bundling_opportunities = []
-            top_combinations = []
             
             if len(rules) > 0:
                 rules_sorted = rules.sort_values(['lift', 'confidence'], ascending=False)
                 
-                # Bundling opportunities (untuk promo/paket)
                 for idx, row in rules_sorted.head(15).iterrows():
                     antecedents = list(row['antecedents'])
                     consequents = list(row['consequents'])
                     
-                    # Hitung potential revenue (estimasi)
                     ant_names = ', '.join(antecedents)
                     cons_names = ', '.join(consequents)
                     
-                    # Ambil harga produk
+                    # Hitung harga
                     all_products = antecedents + consequents
                     prices = []
                     for prod in all_products:
@@ -288,7 +334,11 @@ class PurchasePatternAnalyzer:
                             prices.append(float(price_df.iloc[0]))
                     
                     bundle_price = sum(prices)
-                    frequency = int(row['support'] * len(basket))
+                    frequency = int(row['support'] * total_transactions)
+                    
+                    # ✅ Skip jika frequency < 5
+                    if frequency < 5:
+                        continue
                     
                     bundling_opportunities.append({
                         "products": antecedents + consequents,
@@ -298,29 +348,33 @@ class PurchasePatternAnalyzer:
                         "confidence": round(float(row['confidence']) * 100, 1),
                         "lift": round(float(row['lift']), 2),
                         "bundle_price": round(bundle_price, 2),
-                        "potential_monthly_revenue": round(frequency * bundle_price * 0.9, 2),  # Asumsi diskon 10%
+                        "potential_monthly_revenue": round(frequency * bundle_price * 0.9, 2),
                         "recommendation": PurchasePatternAnalyzer._get_bundling_recommendation(row)
                     })
-                
-                # Top combinations (most frequent)
-                frequent_sorted = frequent_itemsets.sort_values('support', ascending=False)
-                for idx, row in frequent_sorted.head(10).iterrows():
-                    if len(row['itemsets']) >= 2:
-                        items = list(row['itemsets'])
-                        top_combinations.append({
-                            "products": items,
-                            "frequency": int(row['support'] * len(basket)),
-                            "support": round(float(row['support']) * 100, 2)
-                        })
+            
+            # Top combinations
+            top_combinations = []
+            frequent_sorted = frequent_itemsets.sort_values('support', ascending=False)
+            for idx, row in frequent_sorted.head(10).iterrows():
+                if len(row['itemsets']) >= 2:
+                    items = list(row['itemsets'])
+                    frequency = int(row['support'] * total_transactions)
+                    
+                    # ✅ Skip jika frequency < 5
+                    if frequency < 5:
+                        continue
+                    
+                    top_combinations.append({
+                        "products": items,
+                        "frequency": frequency,
+                        "support": round(float(row['support']) * 100, 2)
+                    })
             
             return {
                 "success": True,
                 "message": "Analisis pola pembelian berhasil",
                 "data": {
-                    "period": {
-                        "start": start_date,
-                        "end": end_date
-                    },
+                    "period": {"start": start_date, "end": end_date},
                     "statistics": {
                         "total_transactions": int(total_transactions),
                         "total_products_sold": int(total_products_sold),
@@ -330,7 +384,13 @@ class PurchasePatternAnalyzer:
                     "bundling_opportunities": bundling_opportunities[:10],
                     "top_combinations": top_combinations[:10],
                     "peak_hours": PurchasePatternAnalyzer._get_peak_hours(start_date, end_date),
-                    "insights": PurchasePatternAnalyzer._generate_insights(bundling_opportunities)
+                    "insights": PurchasePatternAnalyzer._generate_insights(bundling_opportunities),
+                    "meta": {
+                        "min_support_used": round(min_support * 100, 2),
+                        "min_confidence": 40.0,
+                        "min_lift": 1.5,
+                        "min_frequency": 5
+                    }
                 }
             }
             
@@ -343,45 +403,52 @@ class PurchasePatternAnalyzer:
     
     @staticmethod
     def _get_bundling_recommendation(rule_row):
-        """Generate rekomendasi aksi bisnis"""
         confidence = float(rule_row['confidence'])
         lift = float(rule_row['lift'])
         
-        if confidence > 0.7 and lift > 2.0:
-            return "SANGAT DIREKOMENDASIKAN untuk bundling/paket promo"
+        if confidence > 0.7 and lift > 2.5:
+            return "SANGAT DIREKOMENDASIKAN - Bundling Priority"
+        elif confidence > 0.6 and lift > 2.0:
+            return "DIREKOMENDASIKAN - Strong Association"
         elif confidence > 0.5 and lift > 1.5:
-            return "Cocok untuk cross-selling di POS"
-        elif lift > 1.2:
-            return "Pertimbangkan untuk penempatan produk berdekatan"
+            return "Pertimbangkan untuk Cross-Selling"
         else:
-            return "Pola lemah, perlu observasi lebih lanjut"
+            return "Pola Moderat - Perlu Monitoring"
     
     @staticmethod
     def _generate_insights(bundling_opportunities):
-        """Generate business insights"""
         if not bundling_opportunities:
-            return []
+            return ["Tidak ada bundling opportunity yang ditemukan dengan threshold saat ini"]
         
         insights = []
         
-        # Top opportunity
         top = bundling_opportunities[0]
-        insights.append(f"Kombinasi terbaik: {top['product_1']} + {top['product_2']} dengan confidence {top['confidence']}%")
+        insights.append(
+            f"Kombinasi terbaik: {top['product_1']} + {top['product_2']} "
+            f"(confidence {top['confidence']}%, lift {top['lift']})"
+        )
         
-        # Revenue potential
         total_potential = sum(b['potential_monthly_revenue'] for b in bundling_opportunities[:5])
-        insights.append(f"Potensi revenue dari 5 bundling teratas: Rp {total_potential:,.0f}/bulan")
+        insights.append(
+            f"Potensi revenue dari 5 bundling teratas: Rp {total_potential:,.0f}/bulan"
+        )
         
-        # High lift products
-        high_lift = [b for b in bundling_opportunities if b['lift'] > 2.0]
+        high_lift = [b for b in bundling_opportunities if b['lift'] > 2.5]
         if high_lift:
-            insights.append(f"{len(high_lift)} kombinasi memiliki lift > 2.0 (sangat kuat)")
+            insights.append(
+                f"{len(high_lift)} kombinasi memiliki lift > 2.5 (sangat kuat)"
+            )
+        
+        high_conf = [b for b in bundling_opportunities if b['confidence'] > 70]
+        if high_conf:
+            insights.append(
+                f"{len(high_conf)} kombinasi memiliki confidence > 70%"
+            )
         
         return insights
     
     @staticmethod
     def _get_peak_hours(start_date: str, end_date: str):
-        """Identifikasi jam-jam sibuk pembelian"""
         try: 
             query = f"""
                 SELECT 
