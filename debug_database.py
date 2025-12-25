@@ -12,7 +12,7 @@ DB_CONFIG = {
     'port': 3306,
     'user': 'root',
     'password': '',  # Sesuaikan dengan password MySQL Anda
-    'database': 'm-coffee',  # Pastikan nama database benar (ada tanda strip?)
+    'database': 'm-coffe',  # Pastikan nama database benar (ada tanda strip?)
     'charset': 'utf8mb4'
 }
 

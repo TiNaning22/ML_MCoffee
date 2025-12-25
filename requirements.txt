@@ -10,5 +10,10 @@ python-dotenv==1.0.0
 pydantic==2.5.0
 DBUtils==3.1.0
 cryptography==41.0.7
-face_recognition==1.3.5
-opencv-python==4.8.1
+
+# Ganti face_recognition dengan InsightFace (modern + mudah)
+insightface==0.7.3
+onnxruntime==1.17.3
+opencv-python==4.7.0.72
+
+
